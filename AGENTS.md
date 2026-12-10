@@ -76,9 +76,9 @@ Tools return JSON: `url`, `id`, `credits_used`, `credits_remaining`.
 
 The CLI prints the HTTP status, the `code`, any `media_id`, and a hint for each of these on stderr, and in JSON with `--json`.
 
-Defaults when no model is given: `fal-ai/nano-banana-pro` (images), `fal-ai/kling-video/o3/pro/text-to-video` (video). Video credits are per second. Current models and prices: `reference/models.md`.
+Defaults when no model is given: `google/nano-banana-3` (images), `fal-ai/kling-video/o3/pro/text-to-video` (video). Video credits are per second. Current models and prices: `reference/models.md`.
 
-For a start and end frame, pass `image_url` and `last_frame_url` to a Kling, Seedance 2.0 or FLUX 3 Max image-to-video model. No current model extends videos. CLI flags use hyphens; repeated `--image-urls` flags supply reference images. MCP returns `isError: true` on partial or total image failures, retaining per-image results.
+For a start and end frame, pass `image_url` and `last_frame_url` to a Kling, Seedance 2.0, FLUX 3 Max or MiniMax H3 Max image-to-video model. No current model extends videos. CLI flags use hyphens; repeated `--image-urls` flags supply reference images. MCP returns `isError: true` on partial or total image failures, retaining per-image results.
 
 ## Idempotency and cost
 

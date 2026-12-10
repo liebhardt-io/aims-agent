@@ -64,7 +64,7 @@ Interactive login opens a browser for workspace approval. Use `aims login --web 
 curl -X POST https://app.ai-media-studio.com/api/v1/images/generate \
   -H "Authorization: Bearer $AIMS_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{ "prompt": "a serene japanese garden in autumn", "model": "fal-ai/nano-banana-pro", "aspect_ratio": "16:9" }'
+  -d '{ "prompt": "a serene japanese garden in autumn", "model": "google/nano-banana-3", "aspect_ratio": "16:9" }'
 ```
 
 Full reference: [`reference/api.md`](reference/api.md).

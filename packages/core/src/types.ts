@@ -35,7 +35,7 @@ export interface ImageUploadResult {
 export interface ImageGenerateParams {
   /** Required text description of the image. */
   prompt: string
-  /** Model id. Defaults to fal-ai/nano-banana-pro server-side. Use `google/nano-banana-2.1` for cheap drafts. */
+  /** Model id. Defaults to google/nano-banana-3 server-side. Use `meta/muse-image/text-to-image` for the lowest price. */
   model?: string
   /** Number of images to generate (1-8). Default 1. */
   n?: number
@@ -102,9 +102,9 @@ export interface VideoGenerateParams {
   image_url?: string
   /** Reference image URLs for reference-to-video models. */
   image_urls?: string[]
-  /** Start frame for Kling and FLUX 3 Max image-to-video models (same as image_url). */
+  /** Start frame for Kling, FLUX 3 Max and MiniMax H3 Max image-to-video models (same as image_url). */
   first_frame_url?: string
-  /** End frame, with image_url, for Kling, Seedance 2.0 and FLUX 3 Max image-to-video models. */
+  /** End frame, with image_url, for Kling, Seedance 2.0, FLUX 3 Max and MiniMax H3 Max image-to-video models. */
   last_frame_url?: string
   /** Source video URL for extend-video models. No current model extends videos. */
   extend_video_url?: string

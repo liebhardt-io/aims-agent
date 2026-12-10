@@ -40,7 +40,7 @@ test("image tools mark partial and total failures while retaining detailed resul
 test("discovery output schemas preserve model settings after tool discovery", async (t) => {
   const home = await temporaryHome(t)
   const model = {
-    id: "fal-ai/nano-banana-pro", name: "Nano Banana Pro", model_type: "text2img", credit_cost: 30,
+    id: "google/nano-banana-3", name: "Nano Banana 3", model_type: "text2img", credit_cost: 10,
     description: null, default_advanced_settings: { resolution: "1K" }, available_settings: { resolution: ["1K", "2K"] },
   }
   const baseUrl = await serve(t, (request, response) => {
@@ -197,7 +197,7 @@ test("get_media reads one generation by id; generations report progress and hono
 
 test("model discovery accepts catalog rows without a label or price", async (t) => {
   const home = await temporaryHome(t)
-  const model = { id: "fal-ai/nano-banana-pro", name: null, model_type: "text2img", credit_cost: null }
+  const model = { id: "google/nano-banana-3", name: null, model_type: "text2img", credit_cost: null }
   const baseUrl = await serve(t, (_request, response) => json(response, { status: "ok", workspace_id: "w", image_models: [model], video_models: [] }))
   const client = await connect(t, home, baseUrl)
   const result = await client.callTool({ name: "list_models", arguments: {} })

@@ -98,7 +98,7 @@ All tools return JSON (`url`, `id`, `credits_used`, `credits_remaining`). Read-o
 | `get_account` | Workspace id, credit balance, and scopes (read-only). |
 | `get_media` | Status and URL of one generation by id, for results still `generating` (read-only). Requires `media:read`. |
 
-Suggested order: `get_account` → `list_models` → generate. Defaults when no model is given: `fal-ai/nano-banana-pro` (images), `fal-ai/kling-video/o3/pro/text-to-video` (video). Video credits are per second.
+Suggested order: `get_account` → `list_models` → generate. Defaults when no model is given: `google/nano-banana-3` (images), `fal-ai/kling-video/o3/pro/text-to-video` (video). Video credits are per second.
 
 For supplied image contents, call `upload_image` with raw `image_base64` and an optional `filename`, then pass the returned workspace URL to `edit_image` or `generate_video`. PNG, JPEG, WebP, GIF, AVIF, HEIC, and BMP are supported. Raster signatures are checked before any HTTP upload. For local files, run `aims upload ./photo.png --print url` and use that URL with MCP. Filesystem paths are not accepted by `upload_image`.
 

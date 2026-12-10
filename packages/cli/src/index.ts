@@ -445,7 +445,7 @@ function printDryRun(g: GlobalOpts, path: string, body: ImageGenerateParams | Vi
 /** Options shared by `image` and `edit`; both call POST /images/generate. */
 function imageOptions(command: Command, aspectRatioHelp: string): Command {
   return command
-    .option("-m, --model <model>", "model id (default fal-ai/nano-banana-pro)")
+    .option("-m, --model <model>", "model id (default google/nano-banana-3)")
     .option("-n, --n <count>", "number of images (1-8)", parseIntOption)
     .option("-a, --aspect-ratio <ratio>", aspectRatioHelp)
     .option("-r, --resolution <res>", "0.5K, 1K, 2K, 4K")
@@ -545,7 +545,7 @@ imageOptions(
     `
 Examples:
   aims image "a red panda astronaut, studio lighting" --aspect-ratio 16:9 --json
-  aims image "logo of a mountain, flat vector" --model google/nano-banana-2.1 --aspect-ratio 1:1 --output ./out
+  aims image "logo of a mountain, flat vector" --model meta/muse-image/text-to-image --aspect-ratio 1:1 --output ./out
   echo "a red panda astronaut" | aims image --stdin --json
   aims image "a red panda astronaut" --dry-run --json
   aims image "a red panda astronaut" --print url
@@ -637,10 +637,10 @@ program
   .option("--audio", "enable audio when supported", false)
   .option("-i, --image-url <url>", "source image for image-to-video")
   .option("--image-urls <url>", "reference image URL for reference-to-video (repeatable)", collect, [])
-  .option("--first-frame-url <url>", "start frame for Kling and FLUX 3 Max image-to-video (same as --image-url)")
-  .option("--last-frame-url <url>", "end frame, with --image-url, for Kling, Seedance 2.0 and FLUX 3 Max image-to-video")
+  .option("--first-frame-url <url>", "start frame for Kling, FLUX 3 Max and MiniMax H3 Max image-to-video (same as --image-url)")
+  .option("--last-frame-url <url>", "end frame, with --image-url, for Kling, Seedance 2.0, FLUX 3 Max and MiniMax H3 Max image-to-video")
   .option("--extend-video-url <url>", "source video URL for extend-video")
-  .option("-r, --resolution <res>", "e.g. 720p, 1080p")
+  .option("-r, --resolution <res>", "e.g. 480p, 720p, 1080p (MiniMax H3 Max: 768p)")
   .option("--negative-prompt <text>", "negative prompt when supported")
   .option("--seed <seed>", "seed for deterministic output when supported")
   .option("--make-public", "make the result publicly shareable", false)

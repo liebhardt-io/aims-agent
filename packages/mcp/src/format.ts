@@ -82,7 +82,7 @@ Workflow:
 Pass max_credits (or set AIMS_MAX_CREDITS) to cap what one call may spend; a 400 with code MAX_CREDITS_EXCEEDED charged nothing and reports the price in required.
 
 Defaults:
-- Image: fal-ai/nano-banana-pro. Use openai/gpt-image-2.5/flare/text-to-image for crisp text and google/nano-banana-2.1 for cheap drafts.
+- Image: google/nano-banana-3. Use openai/gpt-image-2.6/flare/text-to-image for crisp text and meta/muse-image/text-to-image for the lowest price.
 - Video: fal-ai/kling-video/o3/pro/text-to-video. Video credits are per second — keep clips short.
 - Image-to-video requires a model id ending in /image-to-video plus image_url.
 

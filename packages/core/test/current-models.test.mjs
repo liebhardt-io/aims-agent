@@ -14,8 +14,13 @@ const RETIRED = [
   /seedance-2\.5/,
   /seedance-2\.0\/fast/,
   /nano-banana-2(?!\.\d)/,
+  // Nano Banana 3 replaced Nano Banana 2.1 and Pro on 2026-12-09.
+  /nano-banana-2\.1/,
+  /nano-banana-pro/,
   /gpt-image-1\.5/,
   /openai\/gpt-image-2(?!\.\d)/,
+  // GPT Image 2.6 replaced GPT Image 2.5 on 2026-11-25.
+  /gpt-image-2\.5/,
   /seedream/,
   /kling-video\/v2\.6/,
   /kling-video\/v3\/standard/,

@@ -32,7 +32,7 @@ Generate one or more images. Provide `image_urls` to switch to image-to-image ed
 | Field | Type | Default | Notes |
 | --- | --- | --- | --- |
 | `prompt` | string | — | **Required.** Text description. |
-| `model` | string | `fal-ai/nano-banana-pro` | Model id, e.g. `google/nano-banana-2.1`. See [models.md](models.md). |
+| `model` | string | `google/nano-banana-3` | Model id, e.g. `openai/gpt-image-2.6/flare/text-to-image`. See [models.md](models.md). |
 | `n` | integer | 1 | 1–8 images; Nano Banana and GPT Image models return at most 4. |
 | `aspect_ratio` | string | model default | `auto`, `21:9`, `16:9`, `3:2`, `4:3`, `5:4`, `1:1`, `4:5`, `3:4`, `2:3`, `9:16`. Takes precedence over `size`. |
 | `size` | string | `1024x1024` | Pixel size for GPT Image models, e.g. `1536x1024`. |
@@ -149,7 +149,7 @@ Health check + model discovery. Returns:
   "credits_available": 9975,
   "scopes": ["image:generate", "video:generate", "media:read", "media:write"],
   "available_models": [
-    { "id": "fal-ai/nano-banana-pro", "name": "Nano Banana Pro", "model_type": "text2img", "credit_cost": 30 }
+    { "id": "google/nano-banana-3", "name": "Nano Banana 3", "model_type": "text2img", "credit_cost": 10 }
   ]
 }
 ```

@@ -34,7 +34,7 @@ aims models --type image --json
 aims config path
 
 # Images
-aims image "a red panda astronaut, studio lighting" -m fal-ai/nano-banana-pro -a 16:9 --json
+aims image "a red panda astronaut, studio lighting" -m google/nano-banana-3 -a 16:9 --json
 aims image "logo of a mountain, flat vector" -a 1:1 --output ./out
 echo "a red panda astronaut" | aims image --stdin --json
 
@@ -72,7 +72,7 @@ Run `aims --help` or `aims <command> --help` for examples.
 
 `aims upload <file>` accepts PNG, JPEG, WebP, GIF, AVIF, HEIC, and BMP files up to 20 MiB and requires `media:write`. Use the returned workspace URL as an image reference. Arbitrary external image URLs are not accepted.
 
-Without `--model`, images use `fal-ai/nano-banana-pro` and videos `fal-ai/kling-video/o3/pro/text-to-video`. For reference-to-video models, repeat `--image-urls <url>` for each reference. For a start and end frame, pass `--image-url` and `--last-frame-url` to a Kling, Seedance 2.0 or FLUX 3 Max image-to-video model. No current model extends videos.
+Without `--model`, images use `google/nano-banana-3` and videos `fal-ai/kling-video/o3/pro/text-to-video`. For reference-to-video models, repeat `--image-urls <url>` for each reference. For a start and end frame, pass `--image-url` and `--last-frame-url` to a Kling, Seedance 2.0, FLUX 3 Max or MiniMax H3 Max image-to-video model. No current model extends videos.
 
 ## Agent notes
 

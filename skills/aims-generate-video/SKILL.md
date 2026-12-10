@@ -17,25 +17,26 @@ Create videos via the AIMS API. **Prefer the first available method:**
 - **model** (optional): see recommended models below. Omit it to use the API default, `fal-ai/kling-video/o3/pro/text-to-video`.
 - **duration** (optional): seconds. The API snaps to the model's nearest supported value.
 - **aspect_ratio** (optional): `16:9` (landscape) or `9:16` (vertical/social).
-- **audio** (optional): enable generated audio on models with a sound switch (Kling O3 Pro, Kling v3 Pro, Seedance 2.0). Kling 4.0 and Grok Imagine clips always have sound.
+- **audio** (optional): enable generated audio on models with a sound switch (Kling O3 Pro, Kling v3 Pro, Seedance 2.0). Kling 4.0, Grok Imagine and MiniMax H3 Max clips always have sound.
 - **image_url** (optional): a source image for **image-to-video** models.
 - **image_urls** (optional): reference image URLs for **reference-to-video** models.
-- **last_frame_url** (optional): an end frame, sent with `image_url` to an image-to-video model (Kling, Seedance 2.0, FLUX 3 Max).
-- **resolution** (optional): output resolution when supported (e.g. `720p`, `1080p`).
+- **last_frame_url** (optional): an end frame, sent with `image_url` to an image-to-video model (Kling, Seedance 2.0, FLUX 3 Max, MiniMax H3 Max).
+- **resolution** (optional): output resolution when supported (e.g. `480p`, `720p`, `1080p`; MiniMax H3 Max uses `480p`, `768p`, `1080p`).
 - **negative_prompt** (optional): elements to avoid, when the model supports it.
 - **make_public** (optional): make the result publicly shareable (returns a `share_url`).
 - **max_credits** (optional): the most this call may cost. Pass the price you confirmed with the user; a longer or sharper clip than expected is then refused and nothing is charged (CLI `--max-credits` or `AIMS_MAX_CREDITS`).
 
 ## Recommended models (credits are charged PER SECOND)
 
-Prices as of 23 November 2026; `list_models` returns the live list.
+Prices as of 10 December 2026; `list_models` returns the live list.
 
 - `fal-ai/kling-video/o3/pro/text-to-video` — Kling O3 Pro, the all-rounder. 17/s, 21/s with `audio: true`, 3 to 15 s. **The default when you omit `model`.**
 - `fal-ai/kling-video/v3/pro/text-to-video` — Kling v3 Pro, dynamic camera moves. 17/s, 25/s with audio, 3 to 15 s.
 - `kling/v4/text-to-video` — Kling 4.0, sound always included. 23/s at 720p, 34/s at 1080p, 3 to 15 s.
 - `bytedance/seedance-2.0/text-to-video` — Seedance 2.0, top quality. 21, 44 or 99/s at 480p, 720p or 1080p, 4 to 15 s.
-- `xai/grok-imagine-video/v1.5/text-to-video` — Grok Imagine Video 1.5, the cheapest, sound always included. 12, 21 or 36/s at 480p, 720p or 1080p, 1 to 15 s.
+- `xai/grok-imagine-video/v1.5/text-to-video` — Grok Imagine Video 1.5, lively, natural motion from a photo, sound always included. 12, 21 or 36/s at 480p, 720p or 1080p, 1 to 15 s.
 - `blackforestlabs/flux-3-max/text-to-video` — FLUX 3 Max, up to 4K. 25, 42, 58 or 115/s at 720p, 1080p, 2K or 4K, 5 to 20 s.
+- `minimax/h3-max/text-to-video` — MiniMax H3 Max, the cheapest: quick clips with natural people and hands, sound always included. 8, 12 or 23/s at 480p, 768p or 1080p, 1 to 15 s.
 
 For image-to-video, replace `/text-to-video` with `/image-to-video` in any id above and pass `image_url`. For reference-to-video, use `fal-ai/kling-video/o3/pro/reference-to-video` or `bytedance/seedance-2.0/reference-to-video` with `image_urls`. Discover live models with the `list_models` MCP tool, `aims models --type video`, or `GET /api/v1/videos/generate`.
 
