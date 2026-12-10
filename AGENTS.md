@@ -44,8 +44,9 @@ Every `--help` includes copy-pasteable Examples.
 
 ```bash
 echo "a red panda astronaut" | aims image --stdin --json
+model=$(aims models --type video --print url | grep /image-to-video | head -1)
 url=$(aims image "a red panda astronaut" --print url) &&
-  aims video "slow cinematic push-in" --model fal-ai/kling-video/o3/pro/image-to-video --image-url "$url" --duration 5 --json
+  aims video "slow cinematic push-in" --model "$model" --image-url "$url" --duration 5 --json
 ```
 
 Image failures, including partial batches, exit 1 after printing results. Keep completed images and retry only images with `status: "failed"`; images still `generating` are reported separately. Download errors retain the generated URLs; download those URLs again instead of regenerating.
@@ -56,7 +57,7 @@ Upload local source images with `aims upload ./photo.png --print url`. MCP `uplo
 
 Prefer the hosted HTTP server: **https://app.ai-media-studio.com/mcp**. The plugin and project `.mcp.json` use it without key environment variables. An OAuth-capable client handles browser approval. Approval requires a workspace **owner/admin**; every CLI/MCP connection is an ordinary workspace API key revocable under **Workspace Settings → API** (API Keys), sharing workspace credits and scopes. `aims logout` removes only the local saved key; `aims logout --revoke` also revokes it on the server.
 
-Optional local stdio server: `npx -y @ai-media-studio/mcp` (`aims-mcp` when installed). Register with `AIMS_API_KEY` or a prior browser/manual `aims login`. Claude-style config uses `mcpServers`; VS Code's `.vscode/mcp.json` uses `servers` instead. See `packages/mcp/README.md` for separate examples.
+Optional local stdio server: `npx -y @ai-media-studio/mcp` (`aims-mcp` when installed). Register with `AIMS_API_KEY` or a prior browser/manual `aims login`. It forwards to the hosted server, so both offer the same tools and the same current models. Claude-style config uses `mcpServers`; VS Code's `.vscode/mcp.json` uses `servers` instead. See `packages/mcp/README.md` for separate examples.
 
 Tools return JSON: `url`, `id`, `credits_used`, `credits_remaining`.
 
@@ -76,9 +77,11 @@ Tools return JSON: `url`, `id`, `credits_used`, `credits_remaining`.
 
 The CLI prints the HTTP status, the `code`, any `media_id`, and a hint for each of these on stderr, and in JSON with `--json`.
 
-Defaults when no model is given: `fal-ai/nano-banana-pro` (images), `fal-ai/kling-video/o3/pro/text-to-video` (video). Video credits are per second. Current models and prices: `reference/models.md`.
+## Models
 
-For a start and end frame, pass `image_url` and `last_frame_url` to a Kling, Seedance 2.0 or FLUX 3 Max image-to-video model. No current model extends videos. CLI flags use hyphens; repeated `--image-urls` flags supply reference images. MCP returns `isError: true` on partial or total image failures, retaining per-image results.
+This repo names no model ids, prices or recommendations: they change faster than npm releases. Read them live with `list_models`, `aims models --json` or `GET /api/v1/models`. Each model carries `default` (what the API uses when you omit `model`), `best_for`, `tag`, `rank` (1 is the first recommendation) and a base `credit_cost`. Video credits are per second. See `reference/models.md`.
+
+For a start and end frame, pass `image_url` and `last_frame_url` to an image-to-video model that supports one. CLI flags use hyphens; repeated `--image-urls` flags supply reference images. MCP returns `isError: true` on partial or total image failures, retaining per-image results.
 
 ## Idempotency and cost
 

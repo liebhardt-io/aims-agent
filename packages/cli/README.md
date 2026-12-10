@@ -28,13 +28,14 @@ Discovery uses `/.well-known/oauth-authorization-server` on the origin of the re
 ## Usage
 
 ```bash
-# Account / discovery
+# Account / discovery (the default model first, then the recommended ones)
 aims whoami --json
+aims models --type image
 aims models --type image --json
 aims config path
 
 # Images
-aims image "a red panda astronaut, studio lighting" -m fal-ai/nano-banana-pro -a 16:9 --json
+aims image "a red panda astronaut, studio lighting" -a 16:9 --json
 aims image "logo of a mountain, flat vector" -a 1:1 --output ./out
 echo "a red panda astronaut" | aims image --stdin --json
 
@@ -43,10 +44,11 @@ source_url=$(aims upload ./photo.jpg --print url) &&
   aims edit "make it a night scene with neon" --image-url "$source_url" --json
 
 # Videos (credits are per second)
-aims video "drone shot over snowy mountains at sunrise" -m fal-ai/kling-video/o3/pro/text-to-video -d 6 --json
+aims video "drone shot over snowy mountains at sunrise" -d 6 --json
 
-# Start and end frames, using URLs uploaded to this workspace
-aims video "transition between scenes" -m fal-ai/kling-video/o3/pro/image-to-video \
+# Start and end frames, using URLs uploaded to this workspace and an image-to-video model
+model=$(aims models --type video --print url | grep /image-to-video | head -1)
+aims video "transition between scenes" -m "$model" \
   --image-url "$START_URL" --last-frame-url "$END_URL" --json
 
 # Preview without spending credits, and cap what a call may cost
@@ -72,7 +74,7 @@ Run `aims --help` or `aims <command> --help` for examples.
 
 `aims upload <file>` accepts PNG, JPEG, WebP, GIF, AVIF, HEIC, and BMP files up to 20 MiB and requires `media:write`. Use the returned workspace URL as an image reference. Arbitrary external image URLs are not accepted.
 
-Without `--model`, images use `fal-ai/nano-banana-pro` and videos `fal-ai/kling-video/o3/pro/text-to-video`. For reference-to-video models, repeat `--image-urls <url>` for each reference. For a start and end frame, pass `--image-url` and `--last-frame-url` to a Kling, Seedance 2.0 or FLUX 3 Max image-to-video model. No current model extends videos.
+Without `--model`, the API picks its default model; `aims models` marks it `(default)` and says what every model is best for. This package names no model ids because the lineup changes. For reference-to-video models, repeat `--image-urls <url>` for each reference. For a start and end frame, pass `--image-url` and `--last-frame-url` to an image-to-video model that supports one.
 
 ## Agent notes
 
@@ -82,7 +84,7 @@ Without `--model`, images use `fal-ai/nano-banana-pro` and videos `fal-ai/kling-
 - Partial and total image failures exit `1` after printing the result. JSON retains per-image errors and completed URLs; `--print url` retains completed URLs. Check the exit code before chaining another generation.
 - Download failures exit `1` while preserving the generation result, `saved` paths, and `download_errors` in JSON. Retry the download using its URL instead of regenerating paid media.
 - `aims login --key` is idempotent. Generation is not: use `--dry-run` first if unsure.
-- Chain successful results with `--print url`: `url=$(aims image "mountains" --print url) && aims video "pan across" --model fal-ai/kling-video/o3/pro/image-to-video --image-url "$url" --json`
+- Chain successful results with `--print url`: `url=$(aims image "mountains" --print url) && aims video "pan across" --model "$model" --image-url "$url" --json`, with `$model` an `/image-to-video` id from `aims models --type video --print url`.
 
 ## Prefer MCP?
 

@@ -32,10 +32,10 @@ Generate one or more images. Provide `image_urls` to switch to image-to-image ed
 | Field | Type | Default | Notes |
 | --- | --- | --- | --- |
 | `prompt` | string | — | **Required.** Text description. |
-| `model` | string | `fal-ai/nano-banana-pro` | Model id, e.g. `google/nano-banana-2.1`. See [models.md](models.md). |
-| `n` | integer | 1 | 1–8 images; Nano Banana and GPT Image models return at most 4. |
+| `model` | string | API default | Model id from `GET /models`; the default has `default: true`. See [models.md](models.md). |
+| `n` | integer | 1 | 1–8 images; some models return at most 4. |
 | `aspect_ratio` | string | model default | `auto`, `21:9`, `16:9`, `3:2`, `4:3`, `5:4`, `1:1`, `4:5`, `3:4`, `2:3`, `9:16`. Takes precedence over `size`. |
-| `size` | string | `1024x1024` | Pixel size for GPT Image models, e.g. `1536x1024`. |
+| `size` | string | `1024x1024` | Pixel size on models that take one, e.g. `1536x1024`. |
 | `resolution` | string | model default | `0.5K`, `1K`, `2K`, `4K` (model dependent). |
 | `output_format` | string | `png` | `png`, `jpeg`, `webp`. |
 | `quality` | string | model default | `low`, `medium`, `high`, `auto` (model dependent). |
@@ -73,14 +73,14 @@ Generate a video. Credits are charged **per second** of output.
 | Field | Type | Default | Notes |
 | --- | --- | --- | --- |
 | `prompt` | string | — | **Required.** |
-| `model` | string | `fal-ai/kling-video/o3/pro/text-to-video` | Video model id. |
+| `model` | string | API default | Video model id from `GET /models?type=video`; the default has `default: true`. |
 | `duration` | integer | model default | Seconds; snapped to the nearest supported value. |
 | `aspect_ratio` | string | model default | e.g. `16:9`, `9:16`. |
 | `audio` | boolean | false | Enable audio when supported. |
 | `image_url` | string | — | Source image for image-to-video models. |
 | `image_urls` | string[] | — | Reference images for reference-to-video models. |
-| `first_frame_url` / `last_frame_url` | string | — | Start and end frame. Send the end frame with `image_url` to a Kling, Seedance 2.0 or FLUX 3 Max image-to-video model; `first_frame_url` also works as the start frame on Kling and FLUX 3 Max. |
-| `extend_video_url` | string | — | Extend-video models. No current model extends videos. |
+| `first_frame_url` / `last_frame_url` | string | — | Start and end frame. Send the end frame with `image_url` to an image-to-video model that supports one. |
+| `extend_video_url` | string | — | Extend-video models, when the lineup has one. |
 | `resolution` | string | — | When supported (e.g. `720p`, `1080p`). |
 | `negative_prompt` | string | — | When supported. |
 | `cfg_scale` | number | — | When supported. |
@@ -97,7 +97,7 @@ Generate a video. Credits are charged **per second** of output.
     "id": "uuid",
     "url": "https://v3.fal.media/files/…/output.mp4",
     "status": "completed",
-    "model": "fal-ai/kling-video/o3/pro/text-to-video",
+    "model": "VIDEO_MODEL_ID",
     "duration": 6,
     "aspect_ratio": "16:9",
     "audio": false
@@ -123,7 +123,7 @@ Status of one generation in the key's workspace. Requires `media:read`.
     "type": "video",
     "status": "completed",
     "url": "https://v3.fal.media/files/…/output.mp4",
-    "model": "fal-ai/kling-video/o3/pro/text-to-video",
+    "model": "VIDEO_MODEL_ID",
     "created_at": "2026-11-23T10:00:00Z",
     "updated_at": "2026-11-23T10:03:12Z"
   }
@@ -149,7 +149,17 @@ Health check + model discovery. Returns:
   "credits_available": 9975,
   "scopes": ["image:generate", "video:generate", "media:read", "media:write"],
   "available_models": [
-    { "id": "fal-ai/nano-banana-pro", "name": "Nano Banana Pro", "model_type": "text2img", "credit_cost": 30 }
+    {
+      "id": "IMAGE_MODEL_ID",
+      "name": "Model name",
+      "model_type": "text2img",
+      "credit_cost": 12,
+      "family": "IMAGE_MODEL_FAMILY",
+      "default": true,
+      "best_for": "What the model does best",
+      "tag": "Short label",
+      "rank": 1
+    }
   ]
 }
 ```
@@ -164,10 +174,13 @@ Combined model discovery. Optional `?type=image` or `?type=video`.
 {
   "status": "ok",
   "workspace_id": "uuid",
+  "defaults": { "image": "IMAGE_MODEL_ID", "video": "VIDEO_MODEL_ID" },
   "image_models": [ /* ModelInfo[] */ ],
   "video_models": [ /* ModelInfo[] */ ]
 }
 ```
+
+Each model has the fields shown above. `default` marks the model used when a request names none, `best_for` and `tag` come from AI Media Studio's model guide, and `rank` is its recommendation order (1 first). Models the guide does not cover have `null` there.
 
 ---
 

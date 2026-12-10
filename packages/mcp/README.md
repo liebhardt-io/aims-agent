@@ -53,7 +53,7 @@ Start the server and follow the client's browser authentication prompt. Hosted c
 
 ## Optional local stdio server
 
-For clients without hosted OAuth support, the npm binary speaks MCP over **stdio**. It also has a non-interactive discovery path so agents can inspect it without starting the protocol:
+For clients without hosted OAuth support, the npm binary speaks MCP over **stdio** and forwards every request to the hosted server with your API key. The tools, their descriptions and the current models therefore come from the hosted server and change when it does, without a new npm release. It also has a non-interactive discovery path so agents can inspect it without starting the protocol (it needs a key and network):
 
 ```bash
 npx -y @ai-media-studio/mcp --help
@@ -98,21 +98,21 @@ All tools return JSON (`url`, `id`, `credits_used`, `credits_remaining`). Read-o
 | `get_account` | Workspace id, credit balance, and scopes (read-only). |
 | `get_media` | Status and URL of one generation by id, for results still `generating` (read-only). Requires `media:read`. |
 
-Suggested order: `get_account` → `list_models` → generate. Defaults when no model is given: `fal-ai/nano-banana-pro` (images), `fal-ai/kling-video/o3/pro/text-to-video` (video). Video credits are per second.
+Suggested order: `get_account` → `list_models` → generate. `list_models` marks the model used when none is given with `default: true`, and says what each model is `best_for`. Video credits are per second.
 
-For supplied image contents, call `upload_image` with raw `image_base64` and an optional `filename`, then pass the returned workspace URL to `edit_image` or `generate_video`. PNG, JPEG, WebP, GIF, AVIF, HEIC, and BMP are supported. Raster signatures are checked before any HTTP upload. For local files, run `aims upload ./photo.png --print url` and use that URL with MCP. Filesystem paths are not accepted by `upload_image`.
+For supplied image contents, call `upload_image` with raw `image_base64` and an optional `filename`, then pass the returned workspace URL to `edit_image` or `generate_video`. PNG, JPEG, WebP, GIF, AVIF, HEIC, and BMP are supported. For local files, run `aims upload ./photo.png --print url` and use that URL with MCP. Filesystem paths are not accepted by `upload_image`.
 
-For a start and end frame, provide `image_url` and `last_frame_url` to a Kling, Seedance 2.0 or FLUX 3 Max image-to-video model. No current model extends videos. Reference models accept `image_urls`.
+For a start and end frame, provide `image_url` and `last_frame_url` to an image-to-video model that supports one. Reference models accept `image_urls`.
 
 Partial and total image failures return `isError: true` with the complete JSON result, including any completed images. Preserve those completed results and retry only images with `status: "failed"`. An image or video still `generating` is charged if it completes: call `get_media` instead of generating it again. Errors keep the server's `code`, `media_id`, and `required` fields. The server never retries paid generations automatically.
 
-The generation tools take `max_credits`; a call that would cost more is refused and charges nothing. Long calls send MCP progress notifications every 15 seconds when the client asks for progress.
+The generation tools take `max_credits`; a call that would cost more is refused and charges nothing. The local stdio server sends MCP progress notifications every 15 seconds during long calls when the client asks for progress.
 
 ## Environment (local stdio only)
 
 - `AIMS_API_KEY` (required unless CLI browser/manual login saved a key) — your `aims_` key.
-- `AIMS_BASE_URL` (optional): defaults to `https://app.ai-media-studio.com/api/v1`. `AIMS_API_BASE_URL` is accepted as an alias. Must use `https` except on localhost.
-- `AIMS_MAX_CREDITS` (optional): default `max_credits` for every generation tool.
+- `AIMS_BASE_URL` (optional): defaults to `https://app.ai-media-studio.com/api/v1`. `AIMS_API_BASE_URL` is accepted as an alias. The server forwards to `/mcp` on the same host.
+- `AIMS_MAX_CREDITS` (optional): default `max_credits` for every tool that takes one, unless the call sets its own.
 - Node.js 20 or later.
 
 ## Try it

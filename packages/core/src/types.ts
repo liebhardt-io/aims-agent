@@ -35,13 +35,13 @@ export interface ImageUploadResult {
 export interface ImageGenerateParams {
   /** Required text description of the image. */
   prompt: string
-  /** Model id. Defaults to fal-ai/nano-banana-pro server-side. Use `google/nano-banana-2.1` for cheap drafts. */
+  /** Model id. Omit for the API default; `listModels` marks it with `default: true`. */
   model?: string
   /** Number of images to generate (1-8). Default 1. */
   n?: number
-  /** Pixel size for OpenAI models, e.g. "1024x1024", "1536x1024". */
+  /** Pixel size on models that take one, e.g. "1024x1024", "1536x1024". */
   size?: string
-  /** Aspect ratio (Fal models): auto, 21:9, 16:9, 3:2, 4:3, 5:4, 1:1, 4:5, 3:4, 2:3, 9:16. Takes precedence over size. */
+  /** Aspect ratio: auto, 21:9, 16:9, 3:2, 4:3, 5:4, 1:1, 4:5, 3:4, 2:3, 9:16. Takes precedence over size. */
   aspect_ratio?: string
   /** Output resolution (model dependent): 0.5K, 1K, 2K, 4K. */
   resolution?: string
@@ -59,7 +59,7 @@ export interface ImageGenerateParams {
   image_urls?: string[]
   /** Allow model web search for the current generation (model dependent). */
   enable_web_search?: boolean
-  /** Limit each prompt round to a single generation (Nano Banana models). */
+  /** Limit each prompt round to a single generation, on models that support it. */
   limit_generations?: boolean
   /** Return media inline (model dependent). */
   sync_mode?: boolean
@@ -90,7 +90,7 @@ export interface ImageGenerateResult {
 export interface VideoGenerateParams {
   /** Required text description of the video. */
   prompt: string
-  /** Model id. Defaults to fal-ai/kling-video/o3/pro/text-to-video server-side. */
+  /** Model id. Omit for the API default; `listModels` marks it with `default: true`. */
   model?: string
   /** Requested duration in seconds. Snaps to the model's nearest supported value. */
   duration?: number | string
@@ -102,9 +102,9 @@ export interface VideoGenerateParams {
   image_url?: string
   /** Reference image URLs for reference-to-video models. */
   image_urls?: string[]
-  /** Start frame for Kling and FLUX 3 Max image-to-video models (same as image_url). */
+  /** Start frame for image-to-video models (same as image_url). */
   first_frame_url?: string
-  /** End frame, with image_url, for Kling, Seedance 2.0 and FLUX 3 Max image-to-video models. */
+  /** End frame, with image_url, for image-to-video models that support one. */
   last_frame_url?: string
   /** Source video URL for extend-video models. No current model extends videos. */
   extend_video_url?: string
@@ -176,6 +176,16 @@ export interface ModelInfo {
   description?: string | null
   default_advanced_settings?: Record<string, unknown> | null
   available_settings?: Record<string, unknown> | null
+  /** The model family; its text, image and edit endpoints share it. */
+  family?: string
+  /** True for the model the API uses when a request names none. */
+  default?: boolean
+  /** What the model is best at, as AI Media Studio's model guide says. Null when the guide does not cover it. */
+  best_for?: string | null
+  /** Short guide label, such as "Best value". */
+  tag?: string | null
+  /** Guide position; 1 is the model AI Media Studio recommends first. */
+  rank?: number | null
 }
 
 export interface AccountStatus {
@@ -189,6 +199,8 @@ export interface AccountStatus {
 export interface ModelsResult {
   status: string
   workspace_id: string
+  /** The models the API uses when a request names none. */
+  defaults?: { image?: string; video?: string }
   image_models: ModelInfo[]
   video_models: ModelInfo[]
 }
