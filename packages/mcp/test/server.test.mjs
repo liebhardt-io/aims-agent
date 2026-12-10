@@ -131,6 +131,14 @@ test("a rejected key and a missing key explain how to log in", async (t) => {
   assert.match(missing.stderr, /aims login --key|AIMS_API_KEY/)
 })
 
+test("an http base URL off localhost is refused before the key is sent", async (t) => {
+  const home = await temporaryHome(t)
+  const { code, stdout, stderr } = await run(["--list-tools"], environment(home, "http://example.test/api/v1"))
+  assert.notEqual(code, 0)
+  assert.equal(stdout, "")
+  assert.match(stderr, /must use https/)
+})
+
 test("--list-tools prints the hosted catalog", async (t) => {
   const home = await temporaryHome(t)
   const { baseUrl } = await hosted(t)

@@ -3,7 +3,7 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js"
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js"
 import { Server } from "@modelcontextprotocol/sdk/server/index.js"
 import { CallToolRequestSchema, ListToolsRequestSchema, type CallToolResult, type Tool } from "@modelcontextprotocol/sdk/types.js"
-import { missingApiKeyMessage, resolveApiKey, resolveBaseUrl, resolveMaxCredits } from "@ai-media-studio/core"
+import { assertSecureBaseUrl, missingApiKeyMessage, resolveApiKey, resolveBaseUrl, resolveMaxCredits } from "@ai-media-studio/core"
 
 export const { version: PACKAGE_VERSION } = createRequire(import.meta.url)("../package.json") as { version: string }
 
@@ -88,7 +88,10 @@ export class HostedBridge {
 
   constructor(options: BridgeOptions = {}) {
     this.apiKey = options.apiKey ?? resolveApiKey()
-    this.url = hostedMcpUrl(options.baseUrl ?? resolveBaseUrl())
+    const baseUrl = options.baseUrl ?? resolveBaseUrl()
+    // The key goes in every request: refuse clear text, as AimsClient does.
+    assertSecureBaseUrl(baseUrl)
+    this.url = hostedMcpUrl(baseUrl)
     this.fetchImpl = options.fetch
   }
 
