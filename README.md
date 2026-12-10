@@ -64,7 +64,7 @@ Interactive login opens a browser for workspace approval. Use `aims login --web 
 curl -X POST https://app.ai-media-studio.com/api/v1/images/generate \
   -H "Authorization: Bearer $AIMS_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{ "prompt": "a serene japanese garden in autumn", "model": "fal-ai/nano-banana-pro", "aspect_ratio": "16:9" }'
+  -d '{ "prompt": "a serene japanese garden in autumn", "aspect_ratio": "16:9" }'
 ```
 
 Full reference: [`reference/api.md`](reference/api.md).
@@ -99,7 +99,7 @@ aims-agent/
 | Status of a generation | `get_media` | `aims media <id> --json` | `GET /media/{id}` |
 | Revoke the key in use | | `aims logout --revoke` | `DELETE /keys/current` |
 
-> **Note:** Image-to-video and reference-to-video use dedicated model ids (e.g. `fal-ai/kling-video/o3/pro/image-to-video`). Pass `image_url` (or `image_urls`) together with that model id. Use `list_models` / `aims models` / `GET /models` to discover them.
+> **Note:** Image-to-video and reference-to-video use dedicated model ids ending in `/image-to-video` or `/reference-to-video`. Pass `image_url` (or `image_urls`) together with that model id. Use `list_models` / `aims models` / `GET /models` to discover them; this repo names no model ids because the lineup changes.
 
 Discover live models and pricing any time — see [`reference/models.md`](reference/models.md). Prompting tips in [`reference/prompting.md`](reference/prompting.md).
 

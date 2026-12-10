@@ -340,18 +340,25 @@ Examples:
 // ---------------------------------------------------------------------------
 // models
 // ---------------------------------------------------------------------------
+/** The default first, then AI Media Studio's recommendation order, then the rest in API order. */
+function byRecommendation(models: ModelInfo[]): ModelInfo[] {
+  const order = (m: ModelInfo) => (m.default ? 0 : m.rank ?? Number.MAX_SAFE_INTEGER)
+  return [...models].sort((a, b) => order(a) - order(b))
+}
+
 function printModelsText(label: string, models: ModelInfo[], unit: string): void {
   process.stdout.write(`${label}\n`)
   if (!models.length) {
     process.stdout.write("  (none)\n")
     return
   }
-  for (const m of models) {
+  for (const m of byRecommendation(models)) {
     printFields({
-      id: m.id,
+      id: m.default ? `${m.id} (default)` : m.id,
       name: m.name,
       type: m.model_type,
       credit_cost: `${m.credit_cost} ${unit}`,
+      best_for: m.best_for ?? undefined,
     })
     process.stdout.write("\n")
   }
@@ -385,8 +392,8 @@ Examples:
         return
       }
       const ids = [
-        ...(type !== "video" ? result.image_models : []),
-        ...(type !== "image" ? result.video_models : []),
+        ...(type !== "video" ? byRecommendation(result.image_models) : []),
+        ...(type !== "image" ? byRecommendation(result.video_models) : []),
       ].map((m) => m.id)
       if (mode === "url") {
         for (const id of ids) process.stdout.write(`${id}\n`)
@@ -445,17 +452,17 @@ function printDryRun(g: GlobalOpts, path: string, body: ImageGenerateParams | Vi
 /** Options shared by `image` and `edit`; both call POST /images/generate. */
 function imageOptions(command: Command, aspectRatioHelp: string): Command {
   return command
-    .option("-m, --model <model>", "model id (default fal-ai/nano-banana-pro)")
+    .option("-m, --model <model>", "model id from aims models (default: the API default)")
     .option("-n, --n <count>", "number of images (1-8)", parseIntOption)
     .option("-a, --aspect-ratio <ratio>", aspectRatioHelp)
     .option("-r, --resolution <res>", "0.5K, 1K, 2K, 4K")
-    .option("-s, --size <size>", "pixel size, e.g. 1024x1024 (OpenAI models)")
+    .option("-s, --size <size>", "pixel size, e.g. 1024x1024 (models that take one)")
     .option("-f, --output-format <fmt>", "png, jpeg, webp")
     .option("-q, --quality <quality>", "low, medium, high, auto")
     .option("--style <slug>", "style preset slug")
     .option("--seed <seed>", "seed for deterministic output")
-    .option("--safety-tolerance <level>", "1 (strictest) to 6 (Nano Banana models)")
-    .option("--web-search", "let Nano Banana models search the web (costs extra)")
+    .option("--safety-tolerance <level>", "1 (strictest) to 6, on models that support it")
+    .option("--web-search", "let models that support it search the web (costs extra)")
     .option("--make-public", "make the result publicly shareable", false)
     .option("--max-credits <credits>", "refuse, charging nothing, if the request costs more (default AIMS_MAX_CREDITS)", parsePositiveNumber)
     .option("-o, --output <path>", "download result(s) to a file or directory")
@@ -545,7 +552,7 @@ imageOptions(
     `
 Examples:
   aims image "a red panda astronaut, studio lighting" --aspect-ratio 16:9 --json
-  aims image "logo of a mountain, flat vector" --model google/nano-banana-2.1 --aspect-ratio 1:1 --output ./out
+  aims image "logo of a mountain, flat vector" --aspect-ratio 1:1 --output ./out
   echo "a red panda astronaut" | aims image --stdin --json
   aims image "a red panda astronaut" --dry-run --json
   aims image "a red panda astronaut" --print url
@@ -631,14 +638,14 @@ program
   .command("video")
   .description("Generate a video from a text prompt")
   .argument("[prompt...]", "video description (or pass --stdin / pipe)")
-  .option("-m, --model <model>", "model id (default fal-ai/kling-video/o3/pro/text-to-video)")
+  .option("-m, --model <model>", "model id from aims models (default: the API default)")
   .option("-d, --duration <seconds>", "requested duration in seconds", parseIntOption)
   .option("-a, --aspect-ratio <ratio>", "e.g. 16:9, 9:16")
   .option("--audio", "enable audio when supported", false)
   .option("-i, --image-url <url>", "source image for image-to-video")
   .option("--image-urls <url>", "reference image URL for reference-to-video (repeatable)", collect, [])
-  .option("--first-frame-url <url>", "start frame for Kling and FLUX 3 Max image-to-video (same as --image-url)")
-  .option("--last-frame-url <url>", "end frame, with --image-url, for Kling, Seedance 2.0 and FLUX 3 Max image-to-video")
+  .option("--first-frame-url <url>", "start frame for image-to-video (same as --image-url)")
+  .option("--last-frame-url <url>", "end frame, with --image-url, for image-to-video models that support one")
   .option("--extend-video-url <url>", "source video URL for extend-video")
   .option("-r, --resolution <res>", "e.g. 720p, 1080p")
   .option("--negative-prompt <text>", "negative prompt when supported")
@@ -653,8 +660,9 @@ program
     `
 Examples:
   aims video "drone shot over snowy mountains at sunrise" --duration 6 --json
-  aims video "slow cinematic push-in" --model fal-ai/kling-video/o3/pro/image-to-video --image-url "$SOURCE_URL" --duration 5
-  aims video "transition between frames" --model fal-ai/kling-video/o3/pro/image-to-video --image-url "$START_URL" --last-frame-url "$END_URL" --json
+  # MODEL: an id ending in /image-to-video from \`aims models --type video\`
+  aims video "slow cinematic push-in" --model "$MODEL" --image-url "$SOURCE_URL" --duration 5
+  aims video "transition between frames" --model "$MODEL" --image-url "$START_URL" --last-frame-url "$END_URL" --json
   echo "waves at sunset" | aims video --stdin --duration 6 --print url
   aims video "waves at sunset" --duration 6 --dry-run --json
 `,

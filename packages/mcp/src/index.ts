@@ -2,27 +2,28 @@
 /**
  * AIMS MCP server (stdio).
  *
- * This binary speaks MCP over stdin/stdout. Use --help / --list-tools
+ * This binary speaks MCP over stdin/stdout and forwards every request to the
+ * hosted server at https://app.ai-media-studio.com/mcp, which defines the
+ * tools, their descriptions and the current models. Use --help / --list-tools
  * for non-interactive discovery; do not run it as an interactive CLI.
  *
  *   claude mcp add aims -e AIMS_API_KEY=aims_xxx -- npx -y @ai-media-studio/mcp
  */
-import { Client } from "@modelcontextprotocol/sdk/client/index.js"
-import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js"
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
-import { PACKAGE_VERSION } from "./format.js"
-import { createAimsServer } from "./server.js"
-import { resolveBaseUrl } from "@ai-media-studio/core"
+import { HostedBridge, PACKAGE_VERSION, createBridgeServer } from "./bridge.js"
 
 const HELP = `aims-mcp — AI Media Studio MCP server (stdio)
 
-This process speaks the Model Context Protocol on stdin/stdout.
-Do not run it interactively unless you are an MCP client.
+This process speaks the Model Context Protocol on stdin/stdout and forwards
+to the hosted server (https://app.ai-media-studio.com/mcp), which defines the
+tools and the current models. Do not run it interactively unless you are an
+MCP client.
 
 Options:
   --help, -h       Show this help and exit
   --version, -v    Print version and exit
-  --list-tools     Print tool names and descriptions as JSON and exit
+  --list-tools     Print the hosted server's tool names and descriptions as
+                   JSON and exit (needs an API key and network)
 
 Environment:
   AIMS_API_KEY     API key (or ~/.aims/config.json from \`aims login --key\`)
@@ -43,17 +44,16 @@ function printVersion(): void {
   process.stdout.write(`${PACKAGE_VERSION}\n`)
 }
 
-/** List tools through the real server so the catalog can never drift from registration. */
+/** List the hosted server's tools, the same ones an MCP client sees. */
 async function printTools(): Promise<void> {
-  const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair()
-  const server = createAimsServer()
-  const client = new Client({ name: "aims-mcp-list-tools", version: PACKAGE_VERSION })
-  await server.connect(serverTransport)
-  await client.connect(clientTransport)
-  const { tools } = await client.listTools()
-  await client.close()
-  const catalog = tools.map(({ name, description }) => ({ name, description }))
-  process.stdout.write(JSON.stringify({ name: "aims", version: PACKAGE_VERSION, tools: catalog }, null, 2) + "\n")
+  const bridge = new HostedBridge()
+  try {
+    const tools = await bridge.listTools()
+    const catalog = tools.map(({ name, description }) => ({ name, description }))
+    process.stdout.write(JSON.stringify({ name: "aims", version: PACKAGE_VERSION, server: bridge.url.href, tools: catalog }, null, 2) + "\n")
+  } finally {
+    await bridge.close()
+  }
 }
 
 async function main(): Promise<void> {
@@ -77,10 +77,11 @@ async function main(): Promise<void> {
     process.exit(2)
   }
 
-  const server = createAimsServer()
-  const transport = new StdioServerTransport()
-  await server.connect(transport)
-  process.stderr.write(`aims-mcp ${PACKAGE_VERSION} ready (base: ${resolveBaseUrl()})\n`)
+  const bridge = new HostedBridge()
+  const server = await createBridgeServer(bridge)
+  server.onclose = () => void bridge.close()
+  await server.connect(new StdioServerTransport())
+  process.stderr.write(`aims-mcp ${PACKAGE_VERSION} ready (forwarding to ${bridge.url.href})\n`)
 }
 
 main().catch((err) => {
