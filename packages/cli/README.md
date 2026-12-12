@@ -51,7 +51,12 @@ model=$(aims models --type video --print url | grep /image-to-video | head -1)
 aims video "transition between scenes" -m "$model" \
   --image-url "$START_URL" --last-frame-url "$END_URL" --json
 
-# Preview without spending credits, and cap what a call may cost
+# Check the current cost without generating. A blocked quote exits 1.
+aims image "sunlit coffee mug" --quote --json
+aims edit "warm white backdrop" --image-url "$SOURCE_URL" --quote --json
+aims video "waves at sunset" --duration 6 --quote --json
+
+# Preview the payload locally, or cap an approved generation
 aims image "a red panda astronaut" --dry-run --json
 aims video "waves at sunset" -d 6 --max-credits 130 --json
 
@@ -85,6 +90,21 @@ Without `--model`, the API picks its default model; `aims models` marks it `(def
 - Download failures exit `1` while preserving the generation result, `saved` paths, and `download_errors` in JSON. Retry the download using its URL instead of regenerating paid media.
 - `aims login --key` is idempotent. Generation is not: use `--dry-run` first if unsure.
 - Chain successful results with `--print url`: `url=$(aims image "mountains" --print url) && aims video "pan across" --model "$model" --image-url "$url" --json`, with `$model` an `/image-to-video` id from `aims models --type video --print url`.
+
+## Edit a folder and review one sample
+
+Use CLI 0.7.0 or later and an AIMS server with quote support. The local plan reads non-hidden photos in one folder, skips symlinks and subdirectories, and lists the files in name order. It sends nothing and needs no credentials. Pick a live edit model with `aims models --type image --json`. Set `MODEL` to that ID. Choose an empty output folder.
+
+```bash
+aims batch ./photos "Warm white backdrop, soft light, keep faces unchanged" \
+  --model "$MODEL" --output ./team --budget 60 --json
+```
+
+1. Check the files and per-photo limit. A budget of 60 across five images caps **each** at 12 credits. An explicit `--max-credits` or `AIMS_MAX_CREDITS` may lower it. This is a ceiling. The server quotes the actual edit after upload.
+2. With permission to send photos and spend credits, repeat with `--sample`. Review the first result beside the original. The CLI needs image generation, media read and media write permissions.
+3. After approval, replace `--sample` with `--approve-rest`. The command saves separate PNGs and reports cumulative credits for this run.
+
+Keep the output folder and its hidden `.aims` directory together and private. Repeat the same stage after a pending result or a failed download. The CLI checks the existing media ID. If an attempt has no ID, inspect the workspace before starting another job. New output folders, deleted receipts and other agents have independent budgets. There is no workspace-wide project lock.
 
 ## Prefer MCP?
 

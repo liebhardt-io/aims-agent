@@ -188,7 +188,22 @@ export interface ModelInfo {
   rank?: number | null
 }
 
+export type GenerationQuote = {
+  model: string
+  credits_required: number
+  credits_available: number
+  credits_used: 0
+  resolution?: string | null
+} & (
+  | { kind: "image" | "edit"; n: number; quality: string; size?: string }
+  | { kind: "video"; duration: number; audio: boolean }
+) & (
+  | { can_generate: true; blocked_by: null }
+  | { can_generate: false; blocked_by: "PAID_PLAN_REQUIRED" | "MAX_CREDITS_EXCEEDED" | "INSUFFICIENT_CREDITS" }
+)
+
 export interface AccountStatus {
+  generation_access?: Record<"image" | "video", "ready" | "MISSING_SCOPE" | "ACCESS_UNAVAILABLE" | "PAID_PLAN_REQUIRED" | "INSUFFICIENT_CREDITS">
   status: string
   workspace_id: string
   credits_available: number

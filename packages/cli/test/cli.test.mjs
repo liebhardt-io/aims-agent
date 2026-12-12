@@ -237,3 +237,35 @@ test("keys are never sent over plain HTTP to a non-loopback host", async (t) => 
   assert.equal(output.code, 1)
   assert.match(output.stderr, /must use https:\/\//)
 })
+
+for (const kind of ["image", "edit", "video"]) {
+  test(kind + " quotes check price without falling back to generation or downloads", async (t) => {
+    const home = await temporaryHome(t)
+    const calls = []
+    const quote = { kind, model: "fixture", credits_required: 10, credits_used: 0, credits_available: 14, can_generate: true, blocked_by: null }
+    const baseUrl = await serve(t, async (request, response) => {
+      const params = JSON.parse(await body(request))
+      calls.push({ path: request.url, params })
+      if (calls.length === 3) return json(response, { error: "No quote endpoint" }, 404)
+      json(response, params.max_credits < 10 ? { ...quote, can_generate: false, blocked_by: "MAX_CREDITS_EXCEEDED" } : quote)
+    })
+    const args = [kind, "example", "--quote", "--json"]
+    if (kind === "edit") args.push("--image-url", completedImage.url)
+    if (kind === "video") args.push("--duration", "6")
+    const env = { ...environment(home, baseUrl), AIMS_MAX_CREDITS: "10" }
+    const result = await runCli(args, env)
+    assert.equal(result.code, 0, result.stderr)
+    assert.deepEqual(JSON.parse(result.stdout), quote)
+    assert.equal(calls[0].params.max_credits, 10)
+    if (kind === "edit") assert.deepEqual(calls[0].params.image_urls, [completedImage.url])
+    if (kind === "video") assert.equal(Number(calls[0].params.duration), 6)
+    const blocked = await runCli([...args, "--max-credits", "9"], env)
+    assert.equal(blocked.code, 1)
+    assert.equal(JSON.parse(blocked.stdout).blocked_by, "MAX_CREDITS_EXCEEDED")
+    assert.equal((await runCli(args, env)).code, 1)
+    for (const flags of [["--dry-run"], ["--print", "url"], ["--output", home]]) {
+      assert.equal((await runCli([...args, ...flags], env)).code, 2)
+    }
+    assert.deepEqual(calls.map(c => c.path), Array(3).fill(kind === "video" ? "/videos/quote" : "/images/quote"))
+  })
+}

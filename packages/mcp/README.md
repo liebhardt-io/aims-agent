@@ -94,11 +94,12 @@ All tools return JSON (`url`, `id`, `credits_used`, `credits_remaining`). Read-o
 | `generate_image` | Text-to-image (and image-to-image via `image_urls`). |
 | `edit_image` | Image-to-image editing from source URL(s). |
 | `generate_video` | Text, image, reference, and start-and-end-frame video generation. |
+| `quote_generation` | Check price and access before generation. [Quote format](https://github.com/liebhardt-io/aims-agent/blob/main/reference/api.md#check-cost-and-access). |
 | `list_models` | Discover available image/video models and costs (read-only). |
 | `get_account` | Workspace id, credit balance, and scopes (read-only). |
 | `get_media` | Status and URL of one generation by id, for results still `generating` (read-only). Requires `media:read`. |
 
-Suggested order: `get_account` → `list_models` → generate. `list_models` marks the model used when none is given with `default: true`, and says what each model is `best_for`. Video credits are per second.
+Suggested order: `get_account` → `list_models` → `quote_generation` → approval → generate with `max_credits`. `list_models` marks the model used when none is given with `default: true`, and says what each model is `best_for`. Video credits are per second.
 
 For supplied image contents, call `upload_image` with raw `image_base64` and an optional `filename`, then pass the returned workspace URL to `edit_image` or `generate_video`. PNG, JPEG, WebP, GIF, AVIF, HEIC, and BMP are supported. For local files, run `aims upload ./photo.png --print url` and use that URL with MCP. Filesystem paths are not accepted by `upload_image`.
 

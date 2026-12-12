@@ -1,0 +1,30 @@
+{
+  "name": "aims",
+  "version": "0.7.0",
+  "description": "Plan and create photos, website assets and short videos with AI Media Studio.",
+  "author": {
+    "name": "liebhardt.io",
+    "url": "https://github.com/liebhardt-io"
+  },
+  "homepage": "https://www.ai-media-studio.com/agent",
+  "repository": "https://github.com/liebhardt-io/aims-agent",
+  "license": "Apache-2.0",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "AI Media Studio",
+    "shortDescription": "Edit photos and make images and videos",
+    "longDescription": "Check generation costs, review a sample, and make matching team portraits, catalog images or website visuals in your connected AI Media Studio workspace.",
+    "developerName": "liebhardt.io",
+    "category": "Productivity",
+    "websiteURL": "https://www.ai-media-studio.com/agent",
+    "privacyPolicyURL": "https://www.ai-media-studio.com/privacy",
+    "termsOfServiceURL": "https://www.ai-media-studio.com/terms",
+    "defaultPrompt": [
+      "Check the cost of editing a product photo without generating it.",
+      "Plan matching portraits for my team and wait for approval.",
+      "Quote a short video from my last approved image."
+    ],
+    "brandColor": "#D2FF3C"
+  }
+}
