@@ -25,15 +25,29 @@ test("all installers point at one remote service and one local skill pack", asyn
   assert.equal(mcp.mcpServers.aims.extensions["com.openai"].auth.client.mode, "dcr")
 })
 
-test("the hosted Claude directory package stays independent of the development workspace", async () => {
-  const { readdir } = await import("node:fs/promises")
-  const dir = "plugins/ai-media-studio"
-  const plugin = await read(dir + "/.claude-plugin/plugin.json")
-  const development = await read(".claude-plugin/plugin.json")
+test("the Claude directory plugin only reviews supplied asset inventories", async () => {
+  const { readdir, lstat } = await import("node:fs/promises")
+  const dir = new URL("../../../plugins/ai-media-studio/", import.meta.url)
+  const plugin = await read("plugins/ai-media-studio/.claude-plugin/plugin.json")
   assert.equal(plugin.name, "ai-media-studio")
-  assert.deepEqual(plugin.mcpServers, development.mcpServers)
-  const folders = path => readdir(new URL("../../../" + path + "/", import.meta.url))
-  const workflows = (await folders("skills")).map(name => name.replace(/^aims-/, "")).sort()
-  assert.deepEqual((await folders(dir + "/skills")).sort(), workflows)
-  assert.deepEqual((await folders(dir)).sort(), [".claude-plugin", "README.md", "skills"])
+  assert.equal(plugin.skills, "./skills/")
+  for (const field of ["mcpServers", "hooks", "commands", "agents", "lspServers"]) {
+    assert.equal(field in plugin, false, field)
+  }
+
+  const workflows = ["catalog-coverage", "delivery-manifest", "reconcile-feedback"]
+  const allowed = [".claude-plugin/plugin.json", ".claude-plugin/icon.png", "README.md",
+    ...workflows.map(name => "skills/" + name + "/SKILL.md")]
+  const files = []
+  for (const path of await readdir(dir, { recursive: true })) {
+    const stat = await lstat(new URL(path, dir))
+    assert.ok(!stat.isSymbolicLink(), path)
+    if (stat.isFile()) files.push(path)
+  }
+  assert.deepEqual(files.sort(), allowed.sort())
+  for (const path of files.filter(path => path.endsWith(".md"))) {
+    const text = await readFile(new URL(path, dir), "utf8")
+    assert.doesNotMatch(text, /generate_image|generate_video|edit_image|upload_image|quote_generation|app\.ai-media-studio\.com|aims (upload|edit|image|video|batch)\b/i, path)
+    if (path.endsWith("SKILL.md")) assert.equal(text.match(/^name: (.*)$/m)?.[1], path.split("/")[1])
+  }
 })
