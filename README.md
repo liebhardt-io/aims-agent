@@ -181,9 +181,15 @@ No resume script or persistent services are needed: builds and tests require no
 API key and use local HTTP fixtures. For live AIMS calls, provide `AIMS_API_KEY`
 through Amp secrets; setup never authenticates or stores credentials.
 
+## Claude directory edition
+
+[Asset Review by AI Media Studio](plugins/ai-media-studio/README.md) is a separate, skills-only plugin. It checks catalog coverage, reconciles review notes and prepares delivery manifests from lists supplied in chat. It has no connector, account access or credit charges. Its version is independent of the CLI and direct integrations.
+
+Validate only that folder for the directory with `claude plugin validate plugins/ai-media-studio --profile directory`.
+
 ## Package and validate the plugins
 
-Run `pnpm pack:plugins` with the zip utility installed. The marketplace archive in `dist/` contains the Claude and Codex manifests and the seven skills. Unzip it and run `claude plugin validate . --profile directory` inside the extracted folder. The Codex archive contains the remote OAuth configuration and skills for submission. Packaging neither publishes the plugin nor grants workspace access.
+Run `pnpm pack:plugins` with the zip utility installed. The marketplace archive in `dist/` contains the Claude and Codex manifests and the seven skills. The marketplace archive is for direct installation. The Codex archive contains the remote OAuth configuration and skills for submission. Packaging neither publishes the plugin nor grants workspace access.
 
 Deploy Studio with the quote endpoints before distributing these clients. A CLI older than 0.7.0 cannot run batch jobs or request quotes.
 

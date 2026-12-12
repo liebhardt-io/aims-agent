@@ -1,29 +1,25 @@
 {
   "name": "ai-media-studio",
-  "displayName": "AI Media Studio",
-  "version": "0.7.0",
-  "description": "Check costs, review a sample and create team portraits, catalog images, website assets and short videos with AI Media Studio.",
+  "displayName": "Asset Review by AI Media Studio",
+  "version": "0.8.0",
+  "description": "Check catalog photo coverage, reconcile feedback on each version and prepare a delivery manifest for approved assets.",
   "author": {
     "name": "liebhardt.io",
     "url": "https://github.com/liebhardt-io"
   },
-  "homepage": "https://www.ai-media-studio.com/agent",
+  "homepage": "https://github.com/liebhardt-io/aims-agent/tree/main/plugins/ai-media-studio",
   "repository": "https://github.com/liebhardt-io/aims-agent",
   "license": "Apache-2.0",
   "privacyPolicyUrl": "https://www.ai-media-studio.com/privacy",
   "icon": "./.claude-plugin/icon.png",
   "keywords": [
-    "ai",
-    "image-generation",
-    "video-generation",
-    "mcp",
-    "ai-media-studio"
+    "asset-review",
+    "catalog",
+    "photo-inventory",
+    "approvals",
+    "delivery"
   ],
   "skills": "./skills/",
-  "mcpServers": {
-    "aims": {
-      "type": "http",
-      "url": "https://app.ai-media-studio.com/mcp"
-    }
-  }
+  "supportUrl": "https://github.com/liebhardt-io/aims-agent/issues",
+  "documentationUrl": "https://github.com/liebhardt-io/aims-agent/blob/main/plugins/ai-media-studio/README.md"
 }
