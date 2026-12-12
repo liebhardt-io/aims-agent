@@ -11,6 +11,10 @@ Create images via the AIMS API. There are three ways to call it — **prefer the
 2. **CLI** `aims image "<prompt>" --json`, if the `aims` CLI is installed (`aims login --key` or `AIMS_API_KEY`). Do not run bare `aims login` (it opens a browser); use `aims login --key`, or run `aims login --web --no-browser` only when the user wants browser approval and give them the printed URL.
 3. **HTTP** — `POST https://app.ai-media-studio.com/api/v1/images/generate` with `Authorization: Bearer $AIMS_API_KEY`.
 
+## Before spending
+
+Check `get_account` for access and `list_models` for current options. Get permission before uploading. Call `quote_generation` with the exact settings, prompt and `kind: "image"` inside `request`. Keep `max_credits` at the top level. The CLI equivalent is `aims image` with `--quote --json`. For HTTP, use the same body at `POST /api/v1/images/quote`. Stop on a blocked quote or a planning-only request. Get authorization for spend and pass the approved price as `max_credits` on generation. Honor any lower user cap.
+
 ## Inputs to gather
 
 - **prompt** (required): a vivid, specific description. Include subject, style, lighting, composition, mood.
@@ -45,7 +49,7 @@ Omit `model` unless the user names one or another model's `best_for` fits the re
 ## Results you must not retry
 
 - **`status: "generating"`** (an image in an HTTP 202 batch, or a video error with `media_id`): still running, and charged if it completes. Never generate it again. Check it later with MCP `get_media`, `aims media <id>`, or `GET /api/v1/media/{id}` (scope `media:read`).
-- **402 with code `PAID_PLAN_REQUIRED`**: the workspace has no paid plan, even if it still has credits. Send the user to https://app.ai-media-studio.com/billing.
+- **402 with code `PAID_PLAN_REQUIRED`**: the workspace has no paid plan, even if it still has credits. Explain the missing access and stop.
 - **402 without a code**: not enough credits for this request.
 - **400 with code `MAX_CREDITS_EXCEEDED`**: nothing was charged; the price is in `required`.
 - **410**: the model is discontinued; pick a current one with `list_models`.

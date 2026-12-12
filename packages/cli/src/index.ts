@@ -5,6 +5,7 @@
  * Non-interactive first. Every input is a flag. Run `aims <command> --help`
  * for examples.
  */
+import { batchEdit } from "./batch.js"
 import { Command } from "commander"
 import * as readline from "node:readline/promises"
 import { createRequire } from "node:module"
@@ -19,6 +20,7 @@ import {
   readImageFile,
   resolveMaxCredits,
   STILL_GENERATING_HINT,
+  type GenerationQuote,
   type ImageGenerateParams,
   type ModelInfo,
   type VideoGenerateParams,
@@ -288,6 +290,8 @@ Examples:
       printFields({
         workspace_id: status.workspace_id,
         credits_available: status.credits_available,
+        image_access: status.generation_access?.image,
+        video_access: status.generation_access?.video,
         scopes: status.scopes.join(", ") || "(none)",
       })
     } catch (err) {
@@ -449,6 +453,18 @@ function printDryRun(g: GlobalOpts, path: string, body: ImageGenerateParams | Vi
   printJson(body)
 }
 
+function printQuote(quote: GenerationQuote, mode: PrintMode): void {
+  if (mode === "json") printJson(quote)
+  else printFields({ ...quote })
+  if (!quote.can_generate) process.exitCode = 1
+}
+
+function checkQuoteOptions(opts: { quote?: boolean; output?: string; dryRun?: boolean }, g: GlobalOpts): void {
+  if (opts.quote && (opts.dryRun || opts.output || modeOf(g) === "url")) {
+    usage("--quote returns a price. Omit --dry-run, --output and --print url.")
+  }
+}
+
 /** Options shared by `image` and `edit`; both call POST /images/generate. */
 function imageOptions(command: Command, aspectRatioHelp: string): Command {
   return command
@@ -467,7 +483,8 @@ function imageOptions(command: Command, aspectRatioHelp: string): Command {
     .option("--max-credits <credits>", "refuse, charging nothing, if the request costs more (default AIMS_MAX_CREDITS)", parsePositiveNumber)
     .option("-o, --output <path>", "download result(s) to a file or directory")
     .option("--stdin", "read prompt from stdin", false)
-    .option("--dry-run", "print the request and exit without spending credits", false)
+    .option("--dry-run", "print the request locally without contacting the API", false)
+    .option("--quote", "check live pricing and access without generating or spending credits", false)
 }
 
 async function runImageGeneration(
@@ -496,6 +513,7 @@ async function runImageGeneration(
     make_public: opts.makePublic || undefined,
     max_credits: maxCredits(opts),
   }
+  checkQuoteOptions(opts, g)
   if (opts.dryRun) {
     printDryRun(g, "/images/generate", params)
     return
@@ -503,6 +521,7 @@ async function runImageGeneration(
   const client = makeClient(g)
   try {
     const mode = modeOf(g)
+    if (opts.quote) return printQuote(await client.quoteImage(params), mode)
     progress(progressMessage, Boolean(g.quiet) || mode !== "text")
     const outcome = imageGenerationOutcome(await client.generateImage(params))
     const result = outcome.result
@@ -554,6 +573,7 @@ Examples:
   aims image "a red panda astronaut, studio lighting" --aspect-ratio 16:9 --json
   aims image "logo of a mountain, flat vector" --aspect-ratio 1:1 --output ./out
   echo "a red panda astronaut" | aims image --stdin --json
+  aims image "sunlit linen backdrop" --quote --json
   aims image "a red panda astronaut" --dry-run --json
   aims image "a red panda astronaut" --print url
 `,
@@ -575,6 +595,7 @@ imageOptions(
     `
 Examples:
   source_url=$(aims upload ./photo.jpg --print url) && aims edit "make it a night scene with neon" --image-url "$source_url" --json
+  aims edit "warm white backdrop" --image-url "$SOURCE_URL" --quote --json
   aims edit "combine these into a collage" --image-url "$A_URL" --image-url "$B_URL" --output ./out
   aims edit "three lighting variations" --image-url "$SOURCE_URL" --n 3 --seed 42 --json
   echo "make it night" | aims edit --stdin --image-url "$SOURCE_URL" --json
@@ -654,7 +675,8 @@ program
   .option("--max-credits <credits>", "refuse, charging nothing, if the request costs more (default AIMS_MAX_CREDITS)", parsePositiveNumber)
   .option("-o, --output <path>", "download the result to a file or directory")
   .option("--stdin", "read prompt from stdin", false)
-  .option("--dry-run", "print the request and exit without spending credits", false)
+  .option("--dry-run", "print the request locally without contacting the API", false)
+  .option("--quote", "check live pricing and access without generating or spending credits", false)
   .addHelpText(
     "after",
     `
@@ -664,6 +686,7 @@ Examples:
   aims video "slow cinematic push-in" --model "$MODEL" --image-url "$SOURCE_URL" --duration 5
   aims video "transition between frames" --model "$MODEL" --image-url "$START_URL" --last-frame-url "$END_URL" --json
   echo "waves at sunset" | aims video --stdin --duration 6 --print url
+  aims video "waves at sunset" --duration 6 --quote --json
   aims video "waves at sunset" --duration 6 --dry-run --json
 `,
   )
@@ -692,12 +715,14 @@ Examples:
       make_public: opts.makePublic || undefined,
       max_credits: maxCredits(opts),
     }
+    checkQuoteOptions(opts, g)
     if (opts.dryRun) {
       printDryRun(g, "/videos/generate", params)
       return
     }
     const client = makeClient(g)
     try {
+      if (opts.quote) return printQuote(await client.quoteVideo(params), modeOf(g))
       progress("Generating video… (this can take a few minutes)", Boolean(g.quiet) || modeOf(g) !== "text")
       const outcome = videoGenerationOutcome(await client.generateVideo(params))
       const result = outcome.result
@@ -733,6 +758,28 @@ Examples:
     } catch (err) {
       handleError(err)
     }
+  })
+
+program
+  .command("batch")
+  .description("Plan a folder of edits locally. Only --sample or --approve-rest uploads photos and spends credits.")
+  .argument("<directory>", "folder containing the source photos")
+  .argument("<instruction>", "one edit instruction for each photo")
+  .requiredOption("--model <id>", "edit model from aims models --type image")
+  .requiredOption("--output <folder>", "new output folder, reused for approval and recovery")
+  .requiredOption("--budget <credits>", "total credit limit, divided evenly across the photos", parsePositiveNumber)
+  .option("--resolution <resolution>", "resolution supported by the model")
+  .option("--max-credits <credits>", "additional per-photo ceiling", parsePositiveNumber)
+  .option("--sample", "upload and edit only the first photo for review")
+  .option("--approve-rest", "after reviewing the saved sample, upload and edit the remaining photos")
+  .addHelpText("after", '\nExamples:\n  aims batch ./photos "Warm white backdrop" --model "$MODEL" --output ./team --budget 60 --json\n  # Repeat with --sample to edit one. Review it before repeating with --approve-rest.\n')
+  .action(async (directory, instruction, opts, command: Command) => {
+    const g = command.optsWithGlobals() as GlobalOpts
+    const mode = modeOf(g)
+    if (mode === "url") usage("Use --json or --print text for a folder.")
+    const result = await batchEdit(directory, instruction, opts, () => makeClient(g))
+    if (mode === "json") printJson(result)
+    else printFields({ ...result, files: result.files.join(", "), saved: result.saved.join(", ") })
   })
 
 program.parseAsync(process.argv).catch(handleError)

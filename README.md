@@ -1,20 +1,56 @@
-# aims-agent
+# AI Media Studio for agents
 
-**Generate images and videos with AI agents.** `aims-agent` makes [AI Media Studio (AIMS)](https://app.ai-media-studio.com) available to Claude Code, Cursor, Codex, Claude Desktop, and any MCP or HTTP agent — through an **MCP server**, a **CLI**, and **Agent Skills**, all backed by workspace API keys.
+Turn a folder of photos into matching team portraits. Get a price before each edit, review one sample, then save the approved set beside your project.
 
-Website: [ai-media-studio.com](https://www.ai-media-studio.com) · Developer overview: [ai-media-studio.com/developers](https://www.ai-media-studio.com/developers) · Model prices: [ai-media-studio.com/ai-model-prices](https://www.ai-media-studio.com/ai-model-prices)
+[Try the portrait example](https://www.ai-media-studio.com/agent#team-portraits) · [Connect an agent](https://www.ai-media-studio.com/agent#setup) · [Model prices](https://www.ai-media-studio.com/ai-model-prices)
 
-> Turn a prompt into a finished image or video, right from your agent:
-> *"Make a 16:9 image of a red panda astronaut, then a 6-second video panning across it."*
+| Three different selfies | | |
+| --- | --- | --- |
+| ![Kitchen selfie](https://www.ai-media-studio.com/images/demos/headshot/woman--original.webp) | ![Outdoor selfie](https://www.ai-media-studio.com/images/demos/headshot/man--original.webp) | ![Low-light selfie](https://www.ai-media-studio.com/images/demos/headshot/young--original.webp) |
+| ![First portrait](https://www.ai-media-studio.com/images/demos/headshot/team-woman--nano-banana-2-1.webp) | ![Second portrait](https://www.ai-media-studio.com/images/demos/headshot/team-man--nano-banana-2-1.webp) | ![Third portrait](https://www.ai-media-studio.com/images/demos/headshot/team-young--nano-banana-2-1.webp) |
 
-- 🧩 **MCP server** — hosted HTTP with browser approval, or local `@ai-media-studio/mcp` with `npx`
-- 🖥️ **CLI** — `@ai-media-studio/cli`, the `aims` command
-- 🛠️ **Skills** — drop-in Claude Code skills for generating & editing media
-- 🔌 **Plain HTTP** — it's just `POST /api/v1/...` with a Bearer token
+[October 2026 Studio test](https://www.ai-media-studio.com/professional-headshot-ai) using synthetic source photos. Notice the thinner beard in the third portrait. Compare the results before using them on a site.
 
-Everything authenticates with ordinary workspace API keys. Browser login creates a key after an **owner/admin** approves the workspace connection; manual keys are still supported. Revoke any connection under **AIMS → Workspace Settings → API** (API Keys).
+Installation is free. Generation requires paid access and uses your existing workspace credits. An owner or admin approves the connection in a browser. Revoke access under **Workspace Settings → API**.
 
----
+## Start with a price check
+
+Connect the hosted server in your agent, or use one of these commands. In Claude Code, run `/mcp` to sign in.
+
+```bash
+claude mcp add --transport http aims https://app.ai-media-studio.com/mcp
+```
+
+```bash
+codex mcp add aims --url https://app.ai-media-studio.com/mcp
+codex mcp login aims
+```
+
+> Use aims to check my account and quote a 1K product photo of a ceramic cup. Do not upload or generate anything.
+
+The hosted server returns the available credits, the requested price and any access issue. A quote does not reserve credits. Send `max_credits` on each approved generation.
+
+## Pick a workflow
+
+| Task | What to ask |
+| --- | --- |
+| [Team portraits](skills/aims-team-headshots/SKILL.md) | Plan matching headshots for the photos in this folder. Wait for my approval before sending them. |
+| [Product photos](skills/aims-product-photos/SKILL.md) | Clean up these listing photos. Keep the labels intact and show one sample first. |
+| [Website assets](skills/aims-website-assets/SKILL.md) | Find placeholder images on my homepage and quote replacements at the right aspect ratios. |
+| [Social campaign](skills/aims-social-campaign/SKILL.md) | Plan a square post and a vertical clip from this product shot. Show the separate costs. |
+
+For local folders, sign in with the [CLI and run a batch](packages/cli/README.md#edit-a-folder-and-review-one-sample). For chat, provide workspace URLs or use an attachment-capable client. The hosted MCP server cannot open paths on your computer.
+
+### Install the Codex plugin
+
+After the plugin release, add the GitHub marketplace and install the skills with the hosted server.
+
+```bash
+codex plugin marketplace add liebhardt-io/aims-agent
+codex plugin add aims@aims
+```
+
+For local testing, add the unpacked plugin folder as the marketplace source. Start with the price check above. The hosted quote tool requires Studio MCP 1.1.0 or later.
 
 ## Quick start
 
@@ -28,7 +64,7 @@ Pull every AIMS skill into your agent:
 npx skills add liebhardt-io/aims-agent
 ```
 
-Then just ask in natural language: *"Make a 1:1 image of a minimalist mountain logo with AIMS."*
+Connect the hosted server or sign in with the CLI first. Try *"Make a 1:1 image of a minimalist mountain logo with AIMS."*
 
 ### 2. Claude Code plugin (skills + MCP together)
 
@@ -52,8 +88,8 @@ Use `/mcp` in Claude Code to authenticate in your browser, then: *"Use aims to g
 ```bash
 npm install -g @ai-media-studio/cli
 aims login
-aims image "a red panda astronaut, studio lighting" -a 16:9 --json
-aims video "drone shot over snowy mountains at sunrise" -d 6 --json
+aims image "a ceramic cup, studio lighting" -a 16:9 --quote --json
+aims video "drone shot over snowy mountains at sunrise" -d 6 --quote --json
 ```
 
 Interactive login opens a browser for workspace approval. Use `aims login --web --no-browser` to explicitly start browser login without a terminal and open the printed URL yourself, `aims login --paste` for the old interactive key prompt, or `aims login --key aims_xxx` for automation. Explicit/global `--key` and `AIMS_API_KEY` take priority over browser login. See [`packages/cli`](packages/cli/README.md).
@@ -61,7 +97,7 @@ Interactive login opens a browser for workspace approval. Use `aims login --web 
 ### 5. Plain HTTP
 
 ```bash
-curl -X POST https://app.ai-media-studio.com/api/v1/images/generate \
+curl -X POST https://app.ai-media-studio.com/api/v1/images/quote \
   -H "Authorization: Bearer $AIMS_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{ "prompt": "a serene japanese garden in autumn", "aspect_ratio": "16:9" }'
@@ -80,7 +116,7 @@ aims-agent/
 │   ├── core/        shared API client + types (internal — bundled into mcp & cli, not published)
 │   ├── mcp/         @ai-media-studio/mcp  — MCP server (bin: aims-mcp)
 │   └── cli/         @ai-media-studio/cli  — CLI (bin: aims)
-├── skills/          Agent Skills (generate image / generate video / edit image)
+├── skills/          Agent Skills for generation and project workflows
 ├── reference/       api.md · authentication.md · models.md · prompting.md
 ├── .claude-plugin/  plugin.json + marketplace.json (Claude Code plugin)
 └── .mcp.json        project-scoped MCP config
@@ -90,6 +126,7 @@ aims-agent/
 
 | | MCP tool | CLI | HTTP |
 | --- | --- | --- | --- |
+| Price a request | `quote_generation` | `aims image`, `edit` or `video` with `--quote` | `POST /images/quote` or `/videos/quote` |
 | Upload source image | `upload_image` | `aims upload <file> --json` | `POST /uploads` |
 | Text-to-image | `generate_image` | `aims image --json` | `POST /images/generate` |
 | Image-to-image edit | `edit_image` | `aims edit --json` | `POST /images/generate` + `image_urls` |
@@ -143,6 +180,12 @@ Run `.agents/setup` locally in an orb to verify or repair the environment.
 No resume script or persistent services are needed: builds and tests require no
 API key and use local HTTP fixtures. For live AIMS calls, provide `AIMS_API_KEY`
 through Amp secrets; setup never authenticates or stores credentials.
+
+## Package and validate the plugins
+
+Run `pnpm pack:plugins` with the zip utility installed. The marketplace archive in `dist/` contains the Claude and Codex manifests and the seven skills. Unzip it and run `claude plugin validate . --profile directory` inside the extracted folder. The Codex archive contains the remote OAuth configuration and skills for submission. Packaging neither publishes the plugin nor grants workspace access.
+
+Deploy Studio with the quote endpoints before distributing these clients. A CLI older than 0.7.0 cannot run batch jobs or request quotes.
 
 ## Publishing
 

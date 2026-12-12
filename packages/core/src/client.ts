@@ -1,5 +1,6 @@
 import type {
   AccountStatus,
+  GenerationQuote,
   AimsClientOptions,
   ImageGenerateParams,
   ImageGenerateResult,
@@ -134,6 +135,15 @@ export class AimsClient {
     } finally {
       clearTimeout(timeout)
     }
+  }
+
+  // Keep quotes on distinct paths. An older host must fail without generating.
+  quoteImage(params: ImageGenerateParams): Promise<GenerationQuote> {
+    return this.request("POST", "/images/quote", params)
+  }
+
+  quoteVideo(params: VideoGenerateParams): Promise<GenerationQuote> {
+    return this.request("POST", "/videos/quote", params)
   }
 
   /** Generate one or more images. Provide `image_urls` for image-to-image editing. */

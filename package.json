@@ -1,6 +1,6 @@
 {
   "name": "aims-agent",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "private": true,
   "description": "Generate images and videos with AI agents — MCP server, CLI, and Claude Code skills for AI Media Studio (AIMS).",
   "license": "Apache-2.0",
@@ -11,6 +11,7 @@
     "url": "https://github.com/liebhardt-io/aims-agent.git"
   },
   "scripts": {
+    "pack:plugins": "node scripts/pack-plugins.mjs",
     "build": "pnpm -r build",
     "typecheck": "pnpm --filter @ai-media-studio/core run build && pnpm -r typecheck",
     "test": "pnpm build && node --test packages/*/test/*.test.mjs",

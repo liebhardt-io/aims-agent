@@ -1,8 +1,8 @@
 {
   "name": "aims",
   "displayName": "AI Media Studio (AIMS)",
-  "version": "0.6.0",
-  "description": "Generate images and videos with AI Media Studio. Connects the hosted MCP server with browser approval and bundles skills for creating and editing media.",
+  "version": "0.7.0",
+  "description": "Check costs, review a sample and create team portraits, catalog images, website assets and short videos with AI Media Studio.",
   "author": {
     "name": "liebhardt.io",
     "url": "https://github.com/liebhardt-io"

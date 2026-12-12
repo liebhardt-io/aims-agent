@@ -2,7 +2,20 @@
   "mcpServers": {
     "aims": {
       "type": "http",
-      "url": "https://app.ai-media-studio.com/mcp"
+      "url": "https://app.ai-media-studio.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://app.ai-media-studio.com/oauth/authorize",
+            "tokenUrl": "https://app.ai-media-studio.com/api/oauth/token",
+            "registrationUrl": "https://app.ai-media-studio.com/api/oauth/register",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
     }
   }
 }

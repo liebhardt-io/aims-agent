@@ -11,6 +11,10 @@ Transform existing images with a text instruction. This uses the same image endp
 2. **CLI** `aims edit "<instruction>" --image-url <url> --json`, with `aims login --key` or `AIMS_API_KEY`. Do not run bare `aims login` (it opens a browser); use `aims login --key`, or run `aims login --web --no-browser` only when the user wants browser approval and give them the printed URL.
 3. **HTTP** — `POST https://app.ai-media-studio.com/api/v1/images/generate` with an `image_urls` array.
 
+## Before spending
+
+Check `get_account` for access and `list_models` for current options. Get permission before uploading. Call `quote_generation` with the exact settings, prompt and `kind: "edit"` inside `request`. Keep `max_credits` at the top level. The CLI equivalent is `aims edit` with `--quote --json`. For HTTP, use the same body at `POST /api/v1/images/quote`. Stop on a blocked quote or a planning-only request. Get authorization for spend and pass the approved price as `max_credits` on generation. Honor any lower user cap.
+
 ## Inputs to gather
 
 - **prompt** (required): the edit instruction (what to change/add/remove/restyle).
@@ -29,7 +33,7 @@ Transform existing images with a text instruction. This uses the same image endp
 ## Results you must not retry
 
 - **`status: "generating"`** (an image in an HTTP 202 batch, or a video error with `media_id`): still running, and charged if it completes. Never generate it again. Check it later with MCP `get_media`, `aims media <id>`, or `GET /api/v1/media/{id}` (scope `media:read`).
-- **402 with code `PAID_PLAN_REQUIRED`**: the workspace has no paid plan, even if it still has credits. Send the user to https://app.ai-media-studio.com/billing.
+- **402 with code `PAID_PLAN_REQUIRED`**: the workspace has no paid plan, even if it still has credits. Explain the missing access and stop.
 - **402 without a code**: not enough credits for this request.
 - **400 with code `MAX_CREDITS_EXCEEDED`**: nothing was charged; the price is in `required`.
 - **410**: the model is discontinued; pick a current one with `list_models`.

@@ -5,6 +5,20 @@ Auth: `Authorization: Bearer $AIMS_API_KEY` (or `X-API-Key: $AIMS_API_KEY`)
 
 Request and response bodies are JSON except image uploads, which use multipart form data.
 
+## Check cost and access
+
+Use `POST /images/quote` for creation or editing and `POST /videos/quote` for video. Send the corresponding generation body, including a prompt and any workspace references. The same generation scope is required. A quote uses the key request limit and returns before generation, reservation or provider submission.
+
+For MCP, call `quote_generation` with this shape. Use `kind: "edit"` with `image_urls` for a photo edit or `kind: "video"` for a clip. Put the cap outside the nested request.
+
+```json
+{"request":{"kind":"image","prompt":"A ceramic cup on white linen","n":1},"max_credits":20}
+```
+
+A successful quote returns `kind`, `model`, `credits_required`, `credits_available`, `credits_used: 0`, `can_generate` and `blocked_by`. Check the resolved count or duration. If blocked, HTTP 200 still gives the price and the reason is `PAID_PLAN_REQUIRED`, `INSUFFICIENT_CREDITS` or `MAX_CREDITS_EXCEEDED`. Invalid inputs, missing permissions and service errors use normal HTTP errors. The CLI exits 1 on a blocked quote.
+
+Account responses include `generation_access.image` and `generation_access.video`. Each is `ready`, `MISSING_SCOPE`, `ACCESS_UNAVAILABLE`, `PAID_PLAN_REQUIRED` or `INSUFFICIENT_CREDITS`. Readiness indicates access and a positive balance. Quote the actual request to check affordability. A quote does not guarantee availability or hold the price. After approval, send `max_credits` with the generation. Never fall back to a generation if a host lacks the quote route.
+
 ## POST /uploads
 
 Upload a source image into the API key's workspace. Requires `media:write`. Send one multipart `file` containing PNG, JPEG, WebP, GIF, AVIF, HEIC, or BMP data, up to 20 MiB. The server verifies the file bytes and derives workspace ownership from the API key.

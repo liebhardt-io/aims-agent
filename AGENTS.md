@@ -77,6 +77,12 @@ Tools return JSON: `url`, `id`, `credits_used`, `credits_remaining`.
 
 The CLI prints the HTTP status, the `code`, any `media_id`, and a hint for each of these on stderr, and in JSON with `--json`.
 
+## Price checks and folders
+
+Check `generation_access` before uploading. Use `quote_generation` with the exact settings inside `request`, including `kind` (image, edit or video). Put the optional `max_credits` at the top level. The CLI equivalent is `--quote --json`. Stop if `can_generate` is false. Honor the approved price using `max_credits` on the paid call.
+
+Run `aims batch --help` before a folder job. Without stage flags it plans locally. Get upload and spend approval before `--sample`. Review the first result and wait for approval before `--approve-rest`. Keep the same arguments and private output folder on resume.
+
 ## Models
 
 This repo names no model ids, prices or recommendations: they change faster than npm releases. Read them live with `list_models`, `aims models --json` or `GET /api/v1/models`. Each model carries `default` (what the API uses when you omit `model`), `best_for`, `tag`, `rank` (1 is the first recommendation) and a base `credit_cost`. Video credits are per second. See `reference/models.md`.

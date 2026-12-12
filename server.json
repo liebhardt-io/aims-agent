@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.liebhardt-io/aims-agent",
+  "title": "AI Media Studio (AIMS)",
+  "description": "Edit photos, generate images and make videos with a per-request credit limit in AI Media Studio.",
+  "repository": {
+    "url": "https://github.com/liebhardt-io/aims-agent",
+    "source": "github",
+    "id": "1265101995"
+  },
+  "version": "1.1.0",
+  "websiteUrl": "https://www.ai-media-studio.com/agent",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://app.ai-media-studio.com/mcp"
+    }
+  ]
+}
