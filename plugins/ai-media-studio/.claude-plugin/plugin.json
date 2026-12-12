@@ -1,0 +1,29 @@
+{
+  "name": "ai-media-studio",
+  "displayName": "AI Media Studio",
+  "version": "0.7.0",
+  "description": "Check costs, review a sample and create team portraits, catalog images, website assets and short videos with AI Media Studio.",
+  "author": {
+    "name": "liebhardt.io",
+    "url": "https://github.com/liebhardt-io"
+  },
+  "homepage": "https://www.ai-media-studio.com/agent",
+  "repository": "https://github.com/liebhardt-io/aims-agent",
+  "license": "Apache-2.0",
+  "privacyPolicyUrl": "https://www.ai-media-studio.com/privacy",
+  "icon": "./.claude-plugin/icon.png",
+  "keywords": [
+    "ai",
+    "image-generation",
+    "video-generation",
+    "mcp",
+    "ai-media-studio"
+  ],
+  "skills": "./skills/",
+  "mcpServers": {
+    "aims": {
+      "type": "http",
+      "url": "https://app.ai-media-studio.com/mcp"
+    }
+  }
+}

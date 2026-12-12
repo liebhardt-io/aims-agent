@@ -24,3 +24,16 @@ test("all installers point at one remote service and one local skill pack", asyn
   assert.equal(mcp.mcpServers.aims.url, server.remotes[0].url)
   assert.equal(mcp.mcpServers.aims.extensions["com.openai"].auth.client.mode, "dcr")
 })
+
+test("the hosted Claude directory package stays independent of the development workspace", async () => {
+  const { readdir } = await import("node:fs/promises")
+  const dir = "plugins/ai-media-studio"
+  const plugin = await read(dir + "/.claude-plugin/plugin.json")
+  const development = await read(".claude-plugin/plugin.json")
+  assert.equal(plugin.name, "ai-media-studio")
+  assert.deepEqual(plugin.mcpServers, development.mcpServers)
+  const folders = path => readdir(new URL("../../../" + path + "/", import.meta.url))
+  const workflows = (await folders("skills")).map(name => name.replace(/^aims-/, "")).sort()
+  assert.deepEqual((await folders(dir + "/skills")).sort(), workflows)
+  assert.deepEqual((await folders(dir)).sort(), [".claude-plugin", "README.md", "skills"])
+})
