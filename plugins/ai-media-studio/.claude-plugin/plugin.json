@@ -1,16 +1,12 @@
 {
   "name": "ai-media-studio",
   "displayName": "Asset Review by AI Media Studio",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "description": "Check catalog photo coverage, reconcile feedback on each version and prepare a delivery manifest for approved assets.",
   "author": {
-    "name": "liebhardt.io",
-    "url": "https://github.com/liebhardt-io"
+    "name": "AI Media Studio"
   },
-  "homepage": "https://github.com/liebhardt-io/aims-agent/tree/main/plugins/ai-media-studio",
-  "repository": "https://github.com/liebhardt-io/aims-agent",
   "license": "Apache-2.0",
-  "privacyPolicyUrl": "https://www.ai-media-studio.com/privacy",
   "icon": "./.claude-plugin/icon.png",
   "keywords": [
     "asset-review",
@@ -19,7 +15,5 @@
     "approvals",
     "delivery"
   ],
-  "skills": "./skills/",
-  "supportUrl": "https://github.com/liebhardt-io/aims-agent/issues",
-  "documentationUrl": "https://github.com/liebhardt-io/aims-agent/blob/main/plugins/ai-media-studio/README.md"
+  "skills": "./skills/"
 }

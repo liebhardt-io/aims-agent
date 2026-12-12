@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import test from "node:test"
-import { readFile } from "node:fs/promises"
+import { lstat, readFile, readdir } from "node:fs/promises"
 
 const read = async (path) => JSON.parse(await readFile(new URL(`../../../${path}`, import.meta.url), "utf8"))
 
@@ -26,7 +26,6 @@ test("all installers point at one remote service and one local skill pack", asyn
 })
 
 test("the Claude directory plugin only reviews supplied asset inventories", async () => {
-  const { readdir, lstat } = await import("node:fs/promises")
   const dir = new URL("../../../plugins/ai-media-studio/", import.meta.url)
   const plugin = await read("plugins/ai-media-studio/.claude-plugin/plugin.json")
   assert.equal(plugin.name, "ai-media-studio")
@@ -50,4 +49,20 @@ test("the Claude directory plugin only reviews supplied asset inventories", asyn
     assert.doesNotMatch(text, /generate_image|generate_video|edit_image|upload_image|quote_generation|app\.ai-media-studio\.com|aims (upload|edit|image|video|batch)\b/i, path)
     if (path.endsWith("SKILL.md")) assert.equal(text.match(/^name: (.*)$/m)?.[1], path.split("/")[1])
   }
+})
+
+test("Claude directory links stay in the top-level README, including the publisher domain", async () => {
+  const dir = new URL("../../../plugins/ai-media-studio/", import.meta.url)
+  const { icon, ...metadata } = await read("plugins/ai-media-studio/.claude-plugin/plugin.json")
+  assert.equal(icon, "./.claude-plugin/icon.png")
+  // The directory treats bare domains in free text like author.name as links.
+  const address = /(?:[a-z][a-z0-9+.-]*:\/\/|\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}\b|\S+@\S+)/i
+  assert.doesNotMatch(JSON.stringify(metadata), address)
+  for (const name of await readdir(new URL("skills/", dir))) {
+    const skill = await readFile(new URL(`skills/${name}/SKILL.md`, dir), "utf8")
+    assert.doesNotMatch(skill, address, name)
+  }
+  const readme = await readFile(new URL("README.md", dir), "utf8")
+  assert.match(readme, /\[Privacy policy\]\(https:\/\/www\.ai-media-studio\.com\/privacy\)/)
+  assert.match(readme, /\[support tracker\]\(https:\/\/github\.com\/liebhardt-io\/aims-agent\/issues\)/)
 })

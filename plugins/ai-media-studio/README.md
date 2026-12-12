@@ -27,3 +27,5 @@ Expect three ready placements and one missing newsletter side. The two placement
 No account or connector is required. The skills do not upload, change, publish or store files. They cannot see your catalog or check a folder on their own. Provide a list of the relevant assets, using item codes instead of personal information. If a placement is marked unknown, supply the missing filename, placement or approval for that exact version.
 
 Claude handles the conversation. These skills send no information to AI Media Studio. For questions about the plugin, use the [support tracker](https://github.com/liebhardt-io/aims-agent/issues). Keep private files and customer information out of public issues.
+
+[Privacy policy](https://www.ai-media-studio.com/privacy) · [Source and license](https://github.com/liebhardt-io/aims-agent)
