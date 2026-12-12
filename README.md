@@ -13,6 +13,12 @@ Turn a folder of photos into matching team portraits. Get a price before each ed
 
 Installation is free. Generation requires paid access and uses your existing workspace credits. An owner or admin approves the connection in a browser. Revoke access under **Workspace Settings → API**.
 
+## Choose where to start
+
+**Review a team photo list in Claude.** Add [Asset Review by AI Media Studio](https://claude.ai/customize/plugins/id/93441b3f-81f4-44e8-93eb-a6f034a394c7%40anthropic-plugin-directory?via=directory) and ask “Show me a sample team portrait review using fictional data.” The directory edition works in chat without a Studio account or credits.
+
+**Edit a folder in Studio.** Use the [team headshots workflow](skills/aims-team-headshots/SKILL.md) with the direct AIMS integration. Start with “Plan matching team portraits for my folder. Check access, explain the cost and wait for permission before uploading or spending.” For local photos, use the [CLI folder guide](packages/cli/README.md#edit-a-folder-and-review-one-sample).
+
 ## Start with a price check
 
 Connect the hosted server in your agent, or use one of these commands. In Claude Code, run `/mcp` to sign in.
@@ -43,7 +49,7 @@ For local folders, sign in with the [CLI and run a batch](packages/cli/README.md
 
 ### Install the Codex plugin
 
-After the plugin release, add the GitHub marketplace and install the skills with the hosted server.
+Add the GitHub marketplace and install the skills with the hosted server.
 
 ```bash
 codex plugin marketplace add liebhardt-io/aims-agent
@@ -183,7 +189,7 @@ through Amp secrets; setup never authenticates or stores credentials.
 
 ## Claude directory edition
 
-[Asset Review by AI Media Studio](plugins/ai-media-studio/README.md) is a separate, skills-only plugin. It checks catalog coverage, reconciles review notes and prepares delivery manifests from lists supplied in chat. It has no connector, account access or credit charges. Its version is independent of the CLI and direct integrations.
+[Asset Review by AI Media Studio](plugins/ai-media-studio/README.md) is a separate, skills-only plugin. It guides first-time users through a sample review, plans team portraits and new-hire photo requests, checks crop fit and catalog coverage, reconciles feedback and prepares delivery lists. It has no connector, account access or credit charges. Its version is independent of the CLI and direct integrations.
 
 Validate only that folder for the directory with `claude plugin validate plugins/ai-media-studio --profile directory`.
 

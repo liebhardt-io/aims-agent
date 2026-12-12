@@ -25,7 +25,7 @@ test("all installers point at one remote service and one local skill pack", asyn
   assert.equal(mcp.mcpServers.aims.extensions["com.openai"].auth.client.mode, "dcr")
 })
 
-test("the Claude directory plugin only reviews supplied asset inventories", async () => {
+test("the Claude directory plugin contains only its declared text workflows and listing files", async () => {
   const dir = new URL("../../../plugins/ai-media-studio/", import.meta.url)
   const plugin = await read("plugins/ai-media-studio/.claude-plugin/plugin.json")
   assert.equal(plugin.name, "ai-media-studio")
@@ -34,9 +34,25 @@ test("the Claude directory plugin only reviews supplied asset inventories", asyn
     assert.equal(field in plugin, false, field)
   }
 
-  const workflows = ["catalog-coverage", "delivery-manifest", "reconcile-feedback"]
+  const workflows = [
+    "start-here", "team-portraits", "new-hire-photos", "crop-check",
+    "catalog-coverage", "delivery-manifest", "reconcile-feedback",
+  ]
   const allowed = [".claude-plugin/plugin.json", ".claude-plugin/icon.png", "README.md",
     ...workflows.map(name => "skills/" + name + "/SKILL.md")]
+  // A new skill should be discoverable both from the listing and during a tour.
+  const tableLabels = async path => {
+    const text = await readFile(new URL(path, dir), "utf8")
+    return [...text.matchAll(/^\| ([A-Z][a-z ]+) \|/gm)]
+      .map(match => match[1].toLowerCase().replaceAll(" ", "-"))
+  }
+  const starter = "start-here"
+  const listing = await tableLabels("README.md")
+  const tour = await tableLabels("skills/" + starter + "/SKILL.md")
+  for (const job of workflows) {
+    assert.ok(listing.includes(job), "Missing from the workflow table: " + job)
+    if (job !== starter) assert.ok(tour.includes(job), "Missing from the first review: " + job)
+  }
   const files = []
   for (const path of await readdir(dir, { recursive: true })) {
     const stat = await lstat(new URL(path, dir))

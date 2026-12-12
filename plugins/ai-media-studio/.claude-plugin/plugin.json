@@ -1,17 +1,19 @@
 {
   "name": "ai-media-studio",
   "displayName": "Asset Review by AI Media Studio",
-  "version": "0.8.1",
-  "description": "Check catalog photo coverage, reconcile feedback on each version and prepare a delivery manifest for approved assets.",
+  "version": "0.9.0",
+  "description": "Plan team portraits, onboard new hires, check crops and track which photos are ready to publish. Try a sample review in chat.",
   "author": {
     "name": "AI Media Studio"
   },
   "license": "Apache-2.0",
   "icon": "./.claude-plugin/icon.png",
   "keywords": [
-    "asset-review",
+    "team-portraits",
+    "employee-onboarding",
+    "photo-review",
+    "crop-check",
     "catalog",
-    "photo-inventory",
     "approvals",
     "delivery"
   ],
