@@ -1,7 +1,7 @@
 {
   "name": "ai-media-studio",
   "displayName": "Asset Review by AI Media Studio",
-  "version": "0.11.0",
+  "version": "0.11.1",
   "description": "Turn photo notes into editing briefs, check print sizes, plan team portraits and review product details in chat.",
   "author": {
     "name": "AI Media Studio"

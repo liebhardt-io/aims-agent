@@ -24,7 +24,7 @@ Ask for a copyable brief when a review reveals an edit you want to make.
 
 You can give the text to a photographer or paste it into your preferred editor. For a new concept, ask for a mockup brief and describe the scene. A mockup cannot verify an unseen product detail.
 
-If you use [AI Media Studio’s brief page](https://www.ai-media-studio.com/claude?utm_source=asset_review&utm_medium=plugin&utm_campaign=claude_briefs), paste only the instructions you want to share. Select a photo for an edit or choose text to image. Review the cost before running the job. Editing and generation require a separate paid Studio plan. This plugin never sends your conversation or opens an editor.
+If you use AI Media Studio, open [www.ai-media-studio.com/claude](https://www.ai-media-studio.com/claude?utm_source=asset_review&utm_medium=plugin&utm_campaign=claude_briefs) and paste only the instructions you want to share. Select a photo for an edit or choose text to image. Review the cost before running the job. Editing and generation require a separate paid Studio plan. This plugin never sends your conversation or opens an editor.
 
 ## Choose a workflow
 
