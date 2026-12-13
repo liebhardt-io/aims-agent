@@ -2,7 +2,7 @@
 
 Turn a folder of photos into matching team portraits. Get a price before each edit, review one sample, then save the approved set beside your project.
 
-[Try the portrait example](https://www.ai-media-studio.com/agent#team-portraits) · [Connect an agent](https://www.ai-media-studio.com/agent#setup) · [Model prices](https://www.ai-media-studio.com/ai-model-prices)
+[Use a Claude brief in Studio](https://www.ai-media-studio.com/claude?utm_source=github&utm_medium=readme&utm_campaign=claude_briefs) · [Try the portrait example](https://www.ai-media-studio.com/agent#team-portraits) · [Connect an agent](https://www.ai-media-studio.com/agent#setup) · [Model prices](https://www.ai-media-studio.com/ai-model-prices)
 
 | Three different selfies | | |
 | --- | --- | --- |
