@@ -20,3 +20,9 @@ Check quantities, included parts, visible text and distinguishing features when 
 Summarize blockers by variant and propose a correction brief that preserves matching details. Hold mismatches and required unknowns. When all reported facts match, limit the verdict to those facts. The owner still decides whether to publish.
 
 For example, one silver buckle conflicts with a reference specifying two brass buckles. Restore the count and finish. Keep the requested white backdrop.
+
+## Prepare a brief
+
+For confirmed mismatches, finish with a separate paragraph the user can copy to an editor. Name the affected version by code, the precise correction and every protected detail relevant to it. End with a comparison against the reference. For unknowns, request verification outside the brief. Never fill gaps by guessing what a product looks like.
+
+For an approved two-buckle design, the brief could read “Restore both brass buckles on B02. Keep the white background and original silhouette. Verify the count and finish against the approved reference.”

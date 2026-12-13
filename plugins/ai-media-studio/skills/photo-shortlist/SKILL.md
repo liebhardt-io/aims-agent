@@ -15,3 +15,7 @@ Identify the destination, selection limit, required moments and exclusions. If t
 4. Return the ordered picks and the reason for each. List useful alternates with the shot they could replace. Report the count against the limit, uncovered moments and any conflict. If the brief cannot fit, show the smallest change that would resolve it.
 
 For example, with two slots and three required moments covered by three distinct shots, flag the gap. Offer a third slot or ask which moment to drop.
+
+## Prepare a brief
+
+When the user wants to improve a selected shot, write a copyable editing brief for that shot. Base each change on an observed issue. For instance, if a chosen group shot is dark, lift shadows gently and keep the original people, setting and colors. Include a check for lost highlights or unnatural skin tones. Keep private selection notes out of the brief. Skip editing advice if the shortlist already meets the goal.

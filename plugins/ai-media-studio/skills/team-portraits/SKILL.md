@@ -24,3 +24,9 @@ Use the team's stated criteria. If none are given, require a selected version, e
 Flag only documented differences in framing, light or background. If the brief requires a visual check and no observation is available, mark it pending. Do not identify people or comment on their appearance.
 
 Report ready, held and missing placements out of the eligible total. Count exclusions separately. End with the smallest set of actions needed for release. If nothing is eligible, report zero eligible placements without a percentage.
+
+## Prepare a brief
+
+For a planned portrait edit, end with one copyable brief for a single pilot photo. Use the agreed framing, background and lighting. Keep facial features, expression, hair, clothing and natural texture intact. List a check against the reference at the smallest intended crop. Ask for review of the edited version before anyone applies the treatment to a set.
+
+Leave out names, roster notes, permission records and excluded subjects. If the task is only about who can appear, return the decisions without proposing edits.

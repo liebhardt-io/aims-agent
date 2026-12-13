@@ -24,3 +24,7 @@ Without subject bounds, flag framing for visual review. For a circular avatar, a
 Return one row per placement with largest crop, origin, pixels removed, resolution verdict and framing verdict. Keep the two verdicts separate. Suggest another source or placement for blocked rows.
 
 Example: A 1600 by 1200 source for an 800 by 800 square allows a 1200 by 1200 crop. The centered origin is 200, 0. If the safe area starts at x 80 and ends at x 1100, shift the origin to 80, 0. The output fits without enlargement.
+
+## Prepare a brief
+
+If a crop is feasible and the user wants the edit, give one copyable brief per requested shape with the computed size, origin and protected area. If the crop clips the subject, propose padding or extending only the background when the user allows it. Require a framing check at the final size. Do not treat extra background as restored subject detail. If the user only wants the calculation, finish with the verdict.
