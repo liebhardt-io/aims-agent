@@ -189,7 +189,7 @@ through Amp secrets; setup never authenticates or stores credentials.
 
 ## Claude directory edition
 
-[Asset Review by AI Media Studio](plugins/ai-media-studio/README.md) is a separate, skills-only plugin. Start with a sample review. Use notes to shortlist photos, plan restorations, check print sizes or draft alt text. Teams can plan portraits, request new hire photos, check crops, review product details and catalog coverage, resolve feedback and prepare delivery lists. It has no connector, account access or credit charges. Its version is independent of the CLI and direct integrations.
+[Asset Review by AI Media Studio](plugins/ai-media-studio/README.md) is a separate, skills-only plugin. Start with a sample review or ask for a copyable editing brief. Use notes to shortlist photos, plan restorations, check print sizes or draft alt text. Teams can plan portraits, request new hire photos, check crops, review product details and catalog coverage, resolve feedback and prepare delivery lists. It has no connector, account access or credit charges. Its version is independent of the CLI and direct integrations.
 
 Validate only that folder for the directory with `claude plugin validate plugins/ai-media-studio --profile directory`.
 

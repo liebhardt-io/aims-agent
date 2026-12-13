@@ -20,3 +20,7 @@ If the teammate has declined, skip the photo request and reminders for that use.
 Use one row per destination with the teammate code, chosen version, permission, review status and next step. Track the internal directory and public site separately. A submitted file does not establish approval. Keep unknowns pending. If multiple people are joining, give a reusable draft and list only the exceptions by code.
 
 If the user requests only the message or only the checklist, return that part alone. Do not label a draft as sent or a profile as published.
+
+## Prepare a brief
+
+If the coordinator needs to match an existing team style and the person has agreed to the proposed use, include a separate brief for the editor. Keep it out of the welcome message. Translate the supplied style into framing, backdrop and lighting instructions while preserving the original face and clothes. End with a check for the chosen directory crop. Do not copy personal details or submission instructions into the brief. If the person declined or permission is uncertain, omit it.

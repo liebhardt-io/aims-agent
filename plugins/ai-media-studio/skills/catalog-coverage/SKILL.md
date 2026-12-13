@@ -14,3 +14,9 @@ Work from the inventory and requirements the user supplies for this review. Retu
 5. Give the shortest list of missing views, grouped by item. Keep unassigned files and alternative takes in separate lists. Coverage does not establish approval.
 
 For example, if 007-blue requires front and side views, two confirmed front files cover one of two requirements. Report the side as missing and keep both front filenames together.
+
+## Prepare a brief
+
+When a missing view needs a shoot, give a copyable shot brief with the variant code, angle, crop, backdrop and distinguishing details to verify. Use only supplied facts. Label any suggested setup as optional.
+
+If the user asks for a concept image, write a separate visual brief labeled “Planning mockup”. Describe the composition and leave unseen product details unspecified. A concept never fills a missing inventory cell or verifies a product feature. Do not claim that a photo was created.

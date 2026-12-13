@@ -18,3 +18,7 @@ Return a table with asset, version, placement, decision, supporting note and nex
 - If the user gave explicit decision rules, apply them and cite the applicable rule.
 
 End with outstanding decisions in priority order. Ask one concrete question for each ambiguity that changes what can ship. Do not infer someone's approval from silence.
+
+## Prepare a brief
+
+When reviewers agree on a correction, write one copyable revision brief keyed to the exact version. State what to change and what to preserve. End with a check that resolves the original defect. Keep reviewer names, private comments and disputed suggestions out of the brief. If a replacement has already arrived, ask whether the defect is still present before proposing another edit. Never turn conflicting comments into instructions by guessing.

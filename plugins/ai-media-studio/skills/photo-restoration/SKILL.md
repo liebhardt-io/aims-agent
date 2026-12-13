@@ -18,3 +18,9 @@ Group the work by how much guesswork it needs.
 Finish with a short acceptance check against the original. Include the requested output use and any unresolved choices. If a repair would change a protected detail, stop that repair and explain the tradeoff.
 
 For example, dust on a blank border can be a first test. A crease over an eye needs separate review. Preserve the eye shape and any handwriting, even if some damage remains.
+
+## Prepare a brief
+
+Finish the plan with a short, copyable brief in the user's language. Give the restorer the first repair, the details to preserve and a check against the original. Keep family names, dates and private history outside the brief. If only a risky reconstruction is possible, describe the decision needed first.
+
+For a dusty print with handwriting, a brief might read “Work on a copy. Remove dust along the plain border. Preserve the writing, grain and faces. Leave the crease over the eye untouched. Compare the border and writing at the original scale.”
