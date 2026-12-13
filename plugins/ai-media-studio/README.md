@@ -1,6 +1,6 @@
 # Asset Review by AI Media Studio
 
-Plan team photos and decide which assets are ready for each destination. Give Claude a short list of item codes, versions and notes. You can start without a photo, account or connector.
+Choose photos, plan repairs, check print sizes and decide what can go live. Give Claude a short list of item codes, versions and notes. You can start without a photo, account or connector.
 
 ## Try it in one message
 
@@ -21,6 +21,11 @@ Only P01 is ready. Hold P02 for public approval. Leave P03 off the photo list an
 | Start here | You want a tour or help choosing a task | A worked example or a short input template |
 | Team portraits | You have a shoot to plan or headshots to review | A shot brief or a readiness table by placement |
 | New hire photos | A teammate is joining | A welcome message and a private checklist |
+| Photo restoration | Damage, details to preserve and intended use | A repair brief that flags uncertain details |
+| Photo shortlist | Photo codes, notes, required moments and a limit | A ranked selection with alternates and gaps |
+| Print size | Pixel dimensions, physical size, units and target pixels per inch | Print resolution and the largest size at your target |
+| Alt text | Image description, nearby text and page purpose | Alt text tailored to how the image is used |
+| Product accuracy | Variant, verified product facts and observations about the edit | A list of mismatches and details to verify |
 | Crop check | You know the source and target dimensions | A crop plan with size and framing checks |
 | Catalog coverage | Each item needs specific views | Missing shots and alternate takes |
 | Reconcile feedback | Notes refer to different versions | A decision log with open questions |
@@ -35,6 +40,26 @@ Only P01 is ready. Hold P02 for public approval. Leave P03 off the photo list an
 **Welcome a teammate**
 
 > Draft a short photo request for a remote hire. Our internal directory uses a plain background. The public team page is optional. Please include a text-only choice.
+
+**Plan a photo restoration**
+
+> A scanned family photo has a crease across a face and dust on the border. Keep the original handwriting and leave it black and white. What should the restorer do?
+
+**Choose an album shortlist**
+
+> Pick two photos for an album. A and B show the same toast. A is blurry and B is sharp. C is the only group photo. Include both moments.
+
+**Check a print size**
+
+> Can I print a 3000 by 2000 pixel photo at 12 by 8 inches and 300 pixels per inch without enlarging it?
+
+**Draft alt text**
+
+> A photo shows a blue mug with a chipped rim. The page title already says Blue mug. Write alt text for a returns guide showing the defect.
+
+**Check an edited product photo**
+
+> The approved red bag has two brass buckles. The edit notes say one silver buckle. The background changed to white as requested. What needs fixing?
 
 **Check a crop**
 

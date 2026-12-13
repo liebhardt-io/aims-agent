@@ -29,6 +29,11 @@ If they already supplied a list, start a first pass using only their facts. Keep
 | --- | --- |
 | Team portraits | Team codes, placement and approval notes |
 | New hire photos | Audience, deadline and existing photo guidance |
+| Photo restoration | Damage, details to preserve and intended use |
+| Photo shortlist | Photo codes, notes, required moments and a limit |
+| Print size | Pixel dimensions, physical size, units and target pixels per inch |
+| Alt text | Image description, nearby text and page purpose |
+| Product accuracy | Variant, verified product facts and observations about the edit |
 | Crop check | Source width and height, required width and height |
 | Catalog coverage | Item codes, required views and views on hand |
 | Reconcile feedback | Asset, version and reviewer notes |
