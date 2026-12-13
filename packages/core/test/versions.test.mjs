@@ -36,6 +36,7 @@ test("the Claude directory plugin contains only its declared text workflows and 
 
   const workflows = [
     "start-here", "team-portraits", "new-hire-photos", "crop-check",
+    "photo-restoration", "photo-shortlist", "print-size", "alt-text", "product-accuracy",
     "catalog-coverage", "delivery-manifest", "reconcile-feedback",
   ]
   const allowed = [".claude-plugin/plugin.json", ".claude-plugin/icon.png", "README.md",

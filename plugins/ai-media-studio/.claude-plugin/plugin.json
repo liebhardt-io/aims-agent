@@ -1,8 +1,8 @@
 {
   "name": "ai-media-studio",
   "displayName": "Asset Review by AI Media Studio",
-  "version": "0.9.0",
-  "description": "Plan team portraits, onboard new hires, check crops and track which photos are ready to publish. Try a sample review in chat.",
+  "version": "0.10.0",
+  "description": "Choose photos, plan restorations, check print sizes, draft alt text and review team or product photos from notes in chat.",
   "author": {
     "name": "AI Media Studio"
   },
@@ -15,7 +15,10 @@
     "crop-check",
     "catalog",
     "approvals",
-    "delivery"
+    "delivery",
+    "restoration",
+    "print-size",
+    "alt-text"
   ],
   "skills": "./skills/"
 }
